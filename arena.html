@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAG AI Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0e1a;
+  color: #e6edf3;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --orange: #f97316;
+  --orange-light: #fb923c;
+  --orange-glow: rgba(249,115,22,0.15);
+  --navy: #0f1729;
+  --navy-light: #1e2a4a;
+  --green: #10b981;
+  --green-glow: rgba(16,185,129,0.15);
+  --red: #ef4444;
+  --red-glow: rgba(239,68,68,0.15);
+  --blue: #3b82f6;
+  --blue-glow: rgba(59,130,246,0.15);
+  --violet: #8b5cf6;
+  --yellow: #f59e0b;
+  --card: #141b2d;
+  --card-border: #1e293b;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+/* ===== LAYOUT ===== */
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center; padding: 40px 20px 30px;
+  background: linear-gradient(180deg, rgba(249,115,22,0.08) 0%, transparent 100%);
+  border-bottom: 1px solid var(--card-border);
+  position: relative;
+}
+.header::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(249,115,22,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header h1 {
+  font-family: 'Outfit', sans-serif; font-size: 2.4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  position: relative;
+}
+.header p { color: var(--text-dim); font-size: 0.95rem; margin-top: 8px; position: relative; }
+.back-link {
+  position: absolute; top: 20px; left: 20px;
+  color: var(--text-dim); text-decoration: none; font-size: 0.85rem;
+  display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+}
+.back-link:hover { color: var(--orange); }
+
+/* ===== PLAYER SETUP ===== */
+.setup-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 36px; margin: 30px auto;
+  max-width: 480px; text-align: center;
+}
+.setup-card h2 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; }
+.setup-card input {
+  width: 100%; padding: 14px 18px; background: #0a0e1a; border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); color: var(--text); font-size: 1rem;
+  font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s;
+}
+.setup-card input:focus { border-color: var(--orange); }
+.avatar-grid {
+  display: flex; gap: 10px; justify-content: center; margin: 20px 0; flex-wrap: wrap;
+}
+.avatar-option {
+  width: 52px; height: 52px; font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px; cursor: pointer; border: 2px solid var(--card-border);
+  background: #0a0e1a; transition: all 0.2s;
+}
+.avatar-option:hover { border-color: var(--orange); transform: scale(1.1); }
+.avatar-option.selected { border-color: var(--orange); background: var(--orange-glow); box-shadow: 0 0 20px var(--orange-glow); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 14px 32px; border: none; border-radius: var(--radius-sm);
+  font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center;
+  gap: 8px; justify-content: center;
+}
+.btn-primary { background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+.btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--card-border); }
+.btn-secondary:hover { border-color: var(--orange); }
+.btn-full { width: 100%; }
+.btn-sm { padding: 10px 20px; font-size: 0.85rem; }
+
+/* ===== MODE SELECTION ===== */
+.mode-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin: 30px 0;
+}
+.mode-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 28px; cursor: pointer;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.mode-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+.mode-card .mode-icon { font-size: 2rem; display: block; margin-bottom: 12px; }
+.mode-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+.mode-card p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; margin: 0; }
+.mode-card .mode-tag {
+  position: absolute; top: 16px; right: 16px;
+  font-family: 'Outfit', sans-serif; font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px;
+  border-radius: 20px;
+}
+.mode-tag.click { background: var(--green-glow); color: var(--green); }
+.mode-tag.drag { background: var(--blue-glow); color: var(--blue); }
+.mode-tag.build { background: rgba(139,92,246,0.15); color: var(--violet); }
+.mode-tag.boss { background: var(--red-glow); color: var(--red); }
+
+/* ===== GAME SCREENS ===== */
+.game-screen { display: none; }
+.game-screen.active { display: block; }
+
+/* Top Bar */
+.game-topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.game-topbar .mode-name {
+  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem;
+  color: var(--orange);
+}
+.game-topbar .round-info { color: var(--text-dim); font-size: 0.85rem; }
+
+/* Progress Bar */
+.progress-bar {
+  height: 6px; background: var(--card-border); border-radius: 3px;
+  margin-bottom: 24px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--orange), var(--yellow));
+  border-radius: 3px; transition: width 0.4s ease;
+}
+
+/* Timer */
+.timer-bar {
+  height: 4px; background: var(--card-border); border-radius: 2px;
+  margin-bottom: 20px; overflow: hidden;
+}
+.timer-fill {
+  height: 100%; background: var(--green); border-radius: 2px;
+  transition: width 0.1s linear;
+}
+.timer-fill.warning { background: var(--yellow); }
+.timer-fill.danger { background: var(--red); }
+.timer-text {
+  text-align: center; font-family: 'Outfit', sans-serif; font-size: 0.8rem;
+  color: var(--text-dim); margin-bottom: 12px;
+}
+
+/* ===== PROMPT ROULETTE ===== */
+.scenario-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+  border-left: 3px solid var(--orange);
+}
+.scenario-card .scenario-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px; color: var(--orange); margin-bottom: 8px;
+}
+.scenario-card .scenario-text {
+  font-size: 1rem; line-height: 1.7; color: var(--text);
+}
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+@media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+
+.option-card {
+  background: var(--card); border: 2px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 18px; cursor: pointer;
+  transition: all 0.25s; position: relative;
+}
+.option-card:hover { border-color: rgba(249,115,22,0.4); background: #1a2235; }
+.option-card.selected { border-color: var(--orange); background: var(--orange-glow); }
+.option-card.correct { border-color: var(--green); background: var(--green-glow); }
+.option-card.wrong { border-color: var(--red); background: var(--red-glow); opacity: 0.7; }
+.option-card .option-letter {
+  font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.85rem;
+  color: var(--orange); margin-bottom: 6px;
+}
+.option-card .option-text { font-size: 0.84rem; line-height: 1.5; color: var(--text); }
+.option-card.disabled { pointer-events: none; }
+
+/* Feedback */
+.feedback {
+  padding: 18px 22px; border-radius: var(--radius-sm); margin: 16px 0;
+  font-size: 0.88rem; line-height: 1.6; display: none;
+}
+.feedback.correct { background: var(--green-glow); border: 1px solid rgba(16,185,129,0.3); color: var(--green); display: block; }
+.feedback.wrong { background: var(--red-glow); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; display: block; }
+
+/* Score Pop */
+.score-pop {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+  font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 900;
+  color: var(--orange); z-index: 1000; pointer-events: none;
+  text-shadow: 0 0 40px var(--orange-glow);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+  opacity: 0;
+}
+.score-pop.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+/* ===== FIX THE PROMPT (Drag & Drop) ===== */
+.bad-prompt-box {
+  background: #1a1015; border: 1px solid rgba(239,68,68,0.3);
+  border-left: 3px solid var(--red); border-radius: var(--radius-sm);
+  padding: 20px; margin-bottom: 16px;
+}
+.bad-prompt-box .bad-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); margin-bottom: 8px;
+}
+.bad-prompt-box .bad-text { font-size: 0.9rem; color: #fca5a5; line-height: 1.6; }
+
+.bad-output-box {
+  background: #0f1520; border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 20px; margin-bottom: 24px;
+}
+.bad-output-box .out-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); margin-bottom: 8px;
+}
+.bad-output-box .out-text { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; font-style: italic; }
+
+.ingredients-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700;
+  color: var(--text); margin-bottom: 12px;
+}
+
+.chip-tray {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+  min-height: 50px; padding: 12px; background: #0a0e1a;
+  border: 1px dashed var(--card-border); border-radius: var(--radius-sm);
+}
+.chip {
+  padding: 10px 16px; background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 24px; font-size: 0.82rem; cursor: pointer;
+  transition: all 0.2s; user-select: none; display: flex; align-items: center; gap: 6px;
+}
+.chip:hover { border-color: var(--orange); }
+.chip.selected { background: var(--orange-glow); border-color: var(--orange); color: var(--orange); }
+.chip.correct-chip { background: var(--green-glow); border-color: var(--green); color: var(--green); }
+.chip.wrong-chip { background: var(--red-glow); border-color: var(--red); color: #fca5a5; opacity: 0.6; }
+.chip .chip-icon { font-size: 1rem; }
+
+.drop-zone {
+  min-height: 60px; padding: 16px; background: var(--card);
+  border: 2px dashed rgba(249,115,22,0.3); border-radius: var(--radius-sm);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  transition: border-color 0.2s; margin-bottom: 20px;
+}
+.drop-zone.active { border-color: var(--orange); background: var(--orange-glow); }
+.drop-zone .placeholder { color: var(--text-dim); font-size: 0.82rem; }
+
+/* ===== TOOL MATCH ===== */
+.tool-scenario {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 32px; text-align: center;
+  margin-bottom: 24px; min-height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+.tool-scenario .task-text {
+  font-size: 1.15rem; font-weight: 600; line-height: 1.6;
+}
+
+.tool-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.tool-btn {
+  background: var(--card); border: 2px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 20px 12px; cursor: pointer;
+  text-align: center; transition: all 0.25s;
+}
+.tool-btn:hover { border-color: rgba(249,115,22,0.4); transform: translateY(-2px); }
+.tool-btn.selected { border-color: var(--orange); background: var(--orange-glow); }
+.tool-btn.correct { border-color: var(--green); background: var(--green-glow); }
+.tool-btn.wrong { border-color: var(--red); background: var(--red-glow); opacity: 0.6; }
+.tool-btn .tool-icon { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+.tool-btn .tool-name { font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 700; }
+.tool-btn.disabled { pointer-events: none; }
+
+/* ===== PROMPT BUILDER ===== */
+.builder-scenario {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-left: 3px solid var(--violet); border-radius: var(--radius-sm);
+  padding: 24px; margin-bottom: 24px;
+}
+.builder-row {
+  display: grid; grid-template-columns: 120px 1fr; gap: 12px;
+  align-items: start; margin-bottom: 14px;
+}
+@media (max-width: 500px) { .builder-row { grid-template-columns: 1fr; } }
+.builder-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 700;
+  color: var(--orange); padding-top: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.builder-options {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.builder-opt {
+  padding: 12px 16px; background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); cursor: pointer; font-size: 0.84rem;
+  transition: all 0.2s; color: var(--text);
+}
+.builder-opt:hover { border-color: rgba(249,115,22,0.4); }
+.builder-opt.selected { border-color: var(--orange); background: var(--orange-glow); }
+.builder-opt.correct-opt { border-color: var(--green); background: var(--green-glow); }
+.builder-opt.wrong-opt { border-color: var(--red); background: var(--red-glow); opacity: 0.7; }
+
+.assembled-prompt {
+  background: #0f1729; border: 1px solid rgba(249,115,22,0.2);
+  border-left: 3px solid var(--orange); border-radius: var(--radius-sm);
+  padding: 20px; margin: 20px 0; min-height: 80px;
+  font-size: 0.88rem; line-height: 1.7; color: var(--text-dim);
+  white-space: pre-wrap;
+}
+.assembled-prompt .highlight { color: var(--orange); font-weight: 600; }
+
+/* ===== BOSS BATTLE ===== */
+.boss-scenario {
+  background: linear-gradient(135deg, #1a0a0a, #1a1025);
+  border: 1px solid rgba(239,68,68,0.2); border-radius: var(--radius);
+  padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden;
+}
+.boss-scenario::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 20%, rgba(239,68,68,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.boss-scenario .boss-title {
+  font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 900;
+  color: var(--red); margin-bottom: 12px; position: relative;
+}
+.boss-scenario .boss-text { font-size: 0.92rem; line-height: 1.7; position: relative; }
+
+.boss-step {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 20px; margin-bottom: 14px;
+}
+.boss-step .step-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 10px;
+}
+.boss-step .step-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.boss-step .step-opt {
+  padding: 10px 18px; background: #0a0e1a; border: 1px solid var(--card-border);
+  border-radius: 24px; cursor: pointer; font-size: 0.82rem;
+  transition: all 0.2s; color: var(--text);
+}
+.boss-step .step-opt:hover { border-color: var(--orange); }
+.boss-step .step-opt.selected { background: var(--orange-glow); border-color: var(--orange); color: var(--orange); }
+.boss-context-input {
+  width: 100%; padding: 14px; background: #0a0e1a; border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; resize: vertical; min-height: 70px; outline: none;
+}
+.boss-context-input:focus { border-color: var(--orange); }
+.boss-checkboxes { display: flex; flex-wrap: wrap; gap: 8px; }
+.boss-check {
+  padding: 10px 16px; background: #0a0e1a; border: 1px solid var(--card-border);
+  border-radius: 24px; cursor: pointer; font-size: 0.82rem;
+  transition: all 0.2s; color: var(--text);
+}
+.boss-check:hover { border-color: var(--orange); }
+.boss-check.selected { background: var(--orange-glow); border-color: var(--orange); color: var(--orange); }
+
+/* ===== LEADERBOARD ===== */
+.leaderboard {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); overflow: hidden; margin: 30px 0;
+}
+.leaderboard-header {
+  background: linear-gradient(135deg, var(--orange), #ea580c);
+  padding: 20px 24px;
+}
+.leaderboard-header h3 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: #fff; }
+.lb-table { width: 100%; border-collapse: collapse; }
+.lb-table th {
+  padding: 12px 16px; text-align: left; font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-dim); border-bottom: 1px solid var(--card-border);
+}
+.lb-table td { padding: 14px 16px; border-bottom: 1px solid var(--card-border); }
+.lb-table tr:hover td { background: rgba(249,115,22,0.04); }
+.lb-rank { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--orange); }
+.lb-avatar { font-size: 1.4rem; }
+.lb-name { font-weight: 600; }
+.lb-score { font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--orange); font-size: 1.1rem; }
+.lb-level {
+  font-family: 'Outfit', sans-serif; font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px;
+  border-radius: 20px;
+}
+.lb-level.level-apprentice { background: var(--green-glow); color: var(--green); }
+.lb-level.level-pro { background: var(--blue-glow); color: var(--blue); }
+.lb-level.level-master { background: var(--orange-glow); color: var(--orange); }
+tr.rank-1 td { background: rgba(249,115,22,0.06); }
+
+/* ===== RESULT SCREEN ===== */
+.result-screen {
+  text-align: center; padding: 40px 20px;
+}
+.result-score {
+  font-family: 'Outfit', sans-serif; font-size: 4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.result-label { color: var(--text-dim); font-size: 1rem; margin-top: 4px; }
+.result-breakdown { margin: 24px auto; max-width: 300px; text-align: left; }
+.result-row {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--card-border); font-size: 0.88rem;
+}
+.result-row .r-label { color: var(--text-dim); }
+.result-row .r-value { font-weight: 700; color: var(--text); }
+
+/* ===== CONFETTI ===== */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px;
+  top: -10px; z-index: 9999; pointer-events: none;
+  animation: confetti-fall 3s linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== UTILITIES ===== */
+.hidden { display: none !important; }
+.mt-20 { margin-top: 20px; }
+.text-center { text-align: center; }
+.text-dim { color: var(--text-dim); }
+.text-sm { font-size: 0.82rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.8rem; }
+  .container { padding: 12px; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: repeat(3, 1fr); }
+  .setup-card { padding: 24px; }
+  .scenario-card, .tool-scenario, .boss-scenario { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <a href="index.html" class="back-link">&larr; Back to Workshop</a>
+  <h1>CAG AI Arena</h1>
+  <p>Test your AI skills. Less typing, more action.</p>
+</div>
+
+<div class="container">
+
+  <!-- PLAYER SETUP -->
+  <div id="view-setup" class="setup-card">
+    <h2>Enter the Arena</h2>
+    <input type="text" id="player-name" placeholder="Your name..." maxlength="20">
+    <div class="avatar-grid" id="avatar-grid">
+      <div class="avatar-option" data-avatar="🏗️">🏗️</div>
+      <div class="avatar-option" data-avatar="🚜">🚜</div>
+      <div class="avatar-option" data-avatar="🏢">🏢</div>
+      <div class="avatar-option" data-avatar="⚙️">⚙️</div>
+      <div class="avatar-option" data-avatar="🔧">🔧</div>
+      <div class="avatar-option" data-avatar="🎯">🎯</div>
+      <div class="avatar-option" data-avatar="🏆">🏆</div>
+      <div class="avatar-option" data-avatar="💼">💼</div>
+    </div>
+    <button class="btn btn-primary btn-full" id="btn-join">Join Arena</button>
+    <p id="setup-error" class="text-sm" style="color:var(--red); margin-top:10px; display:none"></p>
+  </div>
+
+  <!-- MODE SELECTION -->
+  <div id="view-modes" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+      <h2 style="font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800;">Choose Your Challenge</h2>
+      <p class="text-sm text-dim">Playing as: <span id="player-display" style="color:var(--orange); font-weight:600"></span></p>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-card" data-mode="roulette">
+        <span class="mode-tag click">Click</span>
+        <span class="mode-icon">🎰</span>
+        <h3>Prompt Roulette</h3>
+        <p>Pick the best prompt from 4 options. 10 questions, 15 seconds each. Zero typing.</p>
+      </div>
+      <div class="mode-card" data-mode="fix">
+        <span class="mode-tag drag">Fix It</span>
+        <span class="mode-icon">🔧</span>
+        <h3>Fix the Prompt</h3>
+        <p>See a bad prompt. Select the right ingredients to fix it. Click to add, click to remove.</p>
+      </div>
+      <div class="mode-card" data-mode="toolmatch">
+        <span class="mode-tag click">Tap</span>
+        <span class="mode-icon">🎯</span>
+        <h3>Tool Match</h3>
+        <p>Which AI tool for this task? Tap the right one. 15 cards, 10 seconds each.</p>
+      </div>
+      <div class="mode-card" data-mode="builder">
+        <span class="mode-tag build">Build</span>
+        <span class="mode-icon">🧱</span>
+        <h3>Prompt Builder</h3>
+        <p>Assemble the perfect prompt by picking components. See it come together live.</p>
+      </div>
+      <div class="mode-card" data-mode="boss">
+        <span class="mode-tag boss">Boss</span>
+        <span class="mode-icon">👹</span>
+        <h3>Boss Battle</h3>
+        <p>The ultimate challenge. Guided prompt building for the toughest scenarios.</p>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard">
+      <div class="leaderboard-header"><h3>Leaderboard</h3></div>
+      <table class="lb-table">
+        <thead><tr><th>#</th><th></th><th>Player</th><th>Score</th><th>Level</th></tr></thead>
+        <tbody id="lb-body">
+          <tr><td colspan="5" class="text-center text-dim" style="padding:24px">No scores yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-20">
+      <button class="btn btn-secondary btn-sm" id="btn-reset">Reset All Scores</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="view-game" class="game-screen">
+    <div class="game-topbar">
+      <button class="btn btn-secondary btn-sm" id="btn-back">&larr; Back</button>
+      <span class="mode-name" id="game-mode-name"></span>
+      <span class="round-info" id="game-round-info"></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="timer-text" id="timer-text"></div>
+    <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+
+    <!-- Dynamic game content injected here -->
+    <div id="game-content"></div>
+
+    <div id="game-feedback" class="feedback"></div>
+    <div id="game-next" class="hidden text-center mt-20">
+      <button class="btn btn-primary" id="btn-next">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="view-result" class="hidden">
+    <div class="result-screen">
+      <p class="text-dim text-sm" style="margin-bottom:8px">Round Complete!</p>
+      <div class="result-score" id="result-score">0</div>
+      <div class="result-label" id="result-label">points</div>
+      <div class="result-breakdown" id="result-breakdown"></div>
+      <button class="btn btn-primary mt-20" id="btn-play-again">Play Another Mode</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Score Pop -->
+<div class="score-pop" id="score-pop"></div>
+
+<script>
+// ===================================================================
+// DATA
+// ===================================================================
+
+var ROULETTE = [
+  {
+    scenario: "A customer in Coimbatore wants a quotation for an EarthMaster SXL (74 HP) at INR 31.5 lakhs. You need to email them a professional quote.",
+    options: [
+      "Write a quotation email",
+      "Write an email for EarthMaster SXL quote to a Coimbatore customer",
+      "You are a sales executive at CAG Construction Equipments. Write a professional quotation cover email for a Mahindra EarthMaster SXL (74 HP) priced at INR 31.5 lakhs ex-showroom to Rajesh at Arun Constructions, Coimbatore. Include: GST note, delivery timeline, warranty summary. Tone: professional but warm. Under 200 words.",
+      "Draft a good quotation email with all details for construction equipment"
+    ],
+    correct: 2,
+    explanation: "Option C includes Role, Context (customer name, product, price), Output format (email), and Constraints (tone, word limit, specific inclusions). This is the CORE-CONTEXT-CONSTRAINT framework in action."
+  },
+  {
+    scenario: "Your manager wants a quick summary of your 30-row sales pipeline data by end of day.",
+    options: [
+      "Summarize my sales data",
+      "Analyze the attached sales pipeline data (30 rows). Group deals by stage (Enquiry, Quotation, Negotiation, Won, Lost). For each stage show: count, total value in INR, and average age in days. Flag any deals over 14 days old in Quotation or Negotiation as 'at-risk'. Output as an email-ready report with a table.",
+      "I need a report on sales pipeline please analyze and give me insights",
+      "Create a sales pipeline analysis with charts and graphs for all regions"
+    ],
+    correct: 1,
+    explanation: "Option B specifies the exact data, grouping logic, calculations needed, at-risk criteria, and output format. It's specific enough that any AI tool would produce a usable result on the first try."
+  },
+  {
+    scenario: "You want AI to help you prepare 3 follow-up emails for customers who haven't responded to your quotation.",
+    options: [
+      "You are a sales executive selling Mahindra construction equipment in Tamil Nadu. Create a 3-email follow-up sequence for customers who received a quotation but haven't responded. Email 1: Day 3 (value reminder). Email 2: Day 7 (social proof). Email 3: Day 14 (gentle urgency). Constraints: no discounts, no 'just checking in', each under 100 words, professional tone.",
+      "Write 3 follow up emails for non-responding customers",
+      "Help me follow up with customers who got quotations from us",
+      "Generate a sequence of follow-up emails for my sales pipeline with personalization"
+    ],
+    correct: 0,
+    explanation: "Option A nails it: Role (sales exec), Context (construction equipment, Tamil Nadu), specific timing (Day 3/7/14), each email's angle, and hard constraints (no discounts, word limit). No ambiguity."
+  },
+  {
+    scenario: "A customer says: 'JCB has been in India for 40 years. Why should I trust Mahindra?' You need a response.",
+    options: [
+      "Help me handle this objection about JCB vs Mahindra",
+      "Write a response to a customer who prefers JCB over our brand",
+      "You are a senior sales consultant for Mahindra construction equipment. A customer objected: 'JCB has been in India for 40 years. Why should I trust Mahindra?' Generate a response that: (1) Acknowledges JCB's legacy honestly, (2) Highlights Mahindra's specific advantages (fuel efficiency, service network in Tamil Nadu, lower TCO), (3) Uses a real comparison point. Tone: confident but not aggressive. Under 150 words.",
+      "Give me talking points against JCB for when customers compare"
+    ],
+    correct: 2,
+    explanation: "Option C gives the AI the exact objection, asks it to acknowledge (not dismiss) the competitor, provides specific angles to cover, and sets tone + length constraints."
+  },
+  {
+    scenario: "You need an Excel formula to calculate weighted pipeline value based on deal stage probabilities.",
+    options: [
+      "Write a SUMPRODUCT formula for weighted pipeline. Data: Column E has deal values in INR, Column F has stages (Enquiry=10%, Quotation=30%, Negotiation=60%, Won=100%, Lost=0%). Calculate total weighted pipeline value.",
+      "How to do weighted average in Excel",
+      "Create an Excel formula for my sales pipeline",
+      "I need a formula that multiplies deal values by probability percentages in Excel for construction equipment sales"
+    ],
+    correct: 0,
+    explanation: "Option A specifies the exact formula type (SUMPRODUCT), exact column references, exact probability values per stage, and what the output should calculate. Copy-paste ready."
+  },
+  {
+    scenario: "You want to research a competitor's recent projects before a client meeting tomorrow.",
+    options: [
+      "Tell me about JCB India",
+      "Research JCB India's recent construction equipment deals and projects in Tamil Nadu in the last 6 months. Focus on: infrastructure/highway projects, government contracts, and any new product launches. I need this to prepare for a competitive sales meeting tomorrow.",
+      "What are JCB's strengths and weaknesses in the Indian market?",
+      "Compare JCB and Mahindra construction equipment features and pricing"
+    ],
+    correct: 1,
+    explanation: "Option B is specific about competitor, geography, time frame, focus areas, and purpose. This prompt works best with Perplexity or ChatGPT with web search enabled."
+  },
+  {
+    scenario: "You want AI to create conditional formatting rules for your Excel sales tracker.",
+    options: [
+      "Make my Excel look nice with colors",
+      "Add conditional formatting to Excel for sales tracking",
+      "I want to color code my sales data based on different criteria",
+      "Give me step-by-step instructions to add these conditional formatting rules in Excel: (1) Deals over INR 20 lakhs = green fill, (2) Deals in 'Negotiation' stage for more than 14 days = red fill, (3) 'Won' deals = bold green text, (4) 'Lost' deals = strikethrough gray text. My data is in columns A-G, starting from row 2. Include the exact formula for each rule."
+    ],
+    correct: 3,
+    explanation: "Option D specifies exact rules with thresholds, column references, and asks for exact formulas. The AI output will be directly actionable in Excel."
+  },
+  {
+    scenario: "You need to create a presentation comparing two concrete mixers for a client meeting.",
+    options: [
+      "Compare Ajax Argo 2000 and Argo 4000",
+      "Make a PPT comparing our concrete mixers",
+      "You are preparing a client presentation. Create a comparison of Ajax Argo 2000 vs Argo 4000 self-loading concrete mixers. Include: capacity, ideal use case, price range, fuel efficiency, and maintenance cost. Format as a table with a recommendation section below. The client does residential projects under 5 floors.",
+      "Generate a detailed technical comparison document for our concrete mixer product line including all specifications"
+    ],
+    correct: 2,
+    explanation: "Option C provides the exact products, comparison criteria, output format (table + recommendation), and critical context (client does residential under 5 floors) so the AI can tailor the recommendation."
+  },
+  {
+    scenario: "You want to use AI to clean up messy CRM data exported from Excel.",
+    options: [
+      "Clean my data",
+      "You are a data analyst. I have CRM data exported to Excel with these issues: (1) Customer names have inconsistent capitalization, (2) Phone numbers mix formats (with/without +91, spaces, dashes), (3) City names are misspelled (eg 'Coimbture' should be 'Coimbatore'). Give me Excel formulas to fix each issue. Show the formula and explain what it does. Column A = names, B = phones, C = cities.",
+      "Fix the formatting issues in my Excel spreadsheet data",
+      "Help me standardize my CRM database entries for better reporting"
+    ],
+    correct: 1,
+    explanation: "Option B describes the exact problems with examples, specifies column references, and asks for formulas with explanations. The AI can give you copy-paste ready solutions."
+  },
+  {
+    scenario: "You want NotebookLM to help you understand a 50-page product manual for the EarthMaster SXL.",
+    options: [
+      "Summarize this document for me",
+      "Tell me about the EarthMaster SXL features",
+      "I've uploaded the EarthMaster SXL product manual (50 pages). Create: (1) A 10-point executive summary of key specs, (2) A FAQ section with the 5 most common customer questions and answers from the manual, (3) A quick-reference card with maintenance schedules. Focus on what a sales executive needs to know, not engineering details.",
+      "Read through this manual and give me all the important information"
+    ],
+    correct: 2,
+    explanation: "Option C tells the AI exactly what to extract, in what format, and for what audience (sales exec, not engineer). This makes NotebookLM output directly useful for sales conversations."
+  }
+];
+
+var FIX_SCENARIOS = [
+  {
+    badPrompt: "write a follow up email for a customer",
+    badOutput: "Subject: Following Up\n\nDear Customer,\n\nI hope this email finds you well. I wanted to follow up regarding our previous conversation. Please let me know if you have any questions.\n\nBest regards",
+    task: "This prompt produced a generic, useless email. Pick the ingredients that would fix it:",
+    ingredients: [
+      { text: "Add role: CAG Sales Executive", icon: "👤", correct: true },
+      { text: "Add customer name & company", icon: "🏢", correct: true },
+      { text: "Add product: EarthMaster SXL", icon: "🚜", correct: true },
+      { text: "Add constraint: under 100 words", icon: "📏", correct: true },
+      { text: "Add: make it funny with jokes", icon: "😂", correct: false },
+      { text: "Add: include technical specifications", icon: "📋", correct: false },
+      { text: "Add tone: professional, warm", icon: "🎯", correct: true },
+      { text: "Add: write in Hindi language", icon: "🗣️", correct: false }
+    ],
+    explanation: "A good follow-up needs: who you are (role), who they are (customer context), what product, how long (constraint), and what tone. Jokes, heavy tech specs, and language changes don't fix the core problem."
+  },
+  {
+    badPrompt: "make an excel thing for sales",
+    badOutput: "You can create a sales spreadsheet in Excel. Start by adding columns for customer name, product, and amount. Then use formulas like SUM to total your sales.",
+    task: "This prompt is too vague. Pick the ingredients to get a useful Excel output:",
+    ingredients: [
+      { text: "Specify: sales pipeline tracker", icon: "📊", correct: true },
+      { text: "Add columns: Lead, Product, Value, Stage, Region, Date", icon: "📋", correct: true },
+      { text: "Add: conditional formatting rules", icon: "🎨", correct: true },
+      { text: "Add: make it look beautiful", icon: "✨", correct: false },
+      { text: "Add: include SUMIFS and COUNTIF formulas", icon: "🔢", correct: true },
+      { text: "Add: create a 3D rotating chart", icon: "📈", correct: false },
+      { text: "Add: dropdown list for Stage column", icon: "📝", correct: true },
+      { text: "Add: integrate with SAP ERP", icon: "🔗", correct: false }
+    ],
+    explanation: "Fixing a vague Excel prompt means specifying: what type of tracker, which columns, which formulas, and which formatting. Vague aesthetics, 3D charts, and ERP integration are scope creep that doesn't help."
+  },
+  {
+    badPrompt: "tell me about the construction industry",
+    badOutput: "The construction industry is a major sector of the economy. It involves building structures like homes, offices, and infrastructure. The industry employs millions of workers worldwide and uses various types of equipment...",
+    task: "This prompt is way too broad. Pick the ingredients to make it useful for your sales job:",
+    ingredients: [
+      { text: "Narrow to: Tamil Nadu market", icon: "📍", correct: true },
+      { text: "Focus: infrastructure projects 2024-25", icon: "🏗️", correct: true },
+      { text: "Add: government spending & NHAI projects", icon: "🏛️", correct: true },
+      { text: "Add: history of construction since 1900", icon: "📚", correct: false },
+      { text: "Add: equipment demand trends", icon: "📊", correct: true },
+      { text: "Add: global construction industry overview", icon: "🌍", correct: false },
+      { text: "Output: 5 key insights for sales planning", icon: "🎯", correct: true },
+      { text: "Add: architectural design trends", icon: "🏠", correct: false }
+    ],
+    explanation: "A sales-useful research prompt needs: specific geography, timeframe, relevant sectors (infra/govt), and a clear output format. History lessons and global overviews don't help you sell equipment in Tamil Nadu."
+  },
+  {
+    badPrompt: "compare our machines",
+    badOutput: "Here is a comparison of your machines:\n\nMachine A is good for construction work.\nMachine B is also good for construction work.\nBoth machines have their advantages.",
+    task: "Useless comparison! Pick the right ingredients to fix this:",
+    ingredients: [
+      { text: "Specify: EarthMaster SXL vs JCB 3DX", icon: "🚜", correct: true },
+      { text: "Add criteria: price, fuel, maintenance, resale", icon: "📋", correct: true },
+      { text: "Add: format as comparison table", icon: "📊", correct: true },
+      { text: "Add: include customer testimonials", icon: "💬", correct: false },
+      { text: "Add: 5-year TCO calculation", icon: "💰", correct: true },
+      { text: "Add: compare with aircraft engines too", icon: "✈️", correct: false },
+      { text: "Add: recommendation for housing contractors", icon: "🎯", correct: true },
+      { text: "Add: stock market analysis of both companies", icon: "📈", correct: false }
+    ],
+    explanation: "A useful comparison needs: specific machines, specific criteria, a clear format (table), financial analysis (TCO), and context-specific recommendation. Testimonials and stock analysis are noise."
+  },
+  {
+    badPrompt: "help me with dashboard",
+    badOutput: "A dashboard is a visual display of key information. You can create dashboards using tools like Excel, Power BI, or Tableau. Dashboards typically include charts, graphs, and KPI indicators...",
+    task: "The AI explained what a dashboard IS instead of building one. Fix the prompt:",
+    ingredients: [
+      { text: "Specify: sales KPI dashboard in Excel", icon: "📊", correct: true },
+      { text: "Add KPIs: pipeline value, win rate, avg deal size", icon: "📈", correct: true },
+      { text: "Add: chart types (bar, funnel, donut)", icon: "🎨", correct: true },
+      { text: "Add: make it AI-powered with machine learning", icon: "🤖", correct: false },
+      { text: "Add: step-by-step Excel instructions", icon: "📝", correct: true },
+      { text: "Add: connect to real-time satellite data", icon: "🛰️", correct: false },
+      { text: "Add: regional breakdown (TN, KA, KL)", icon: "📍", correct: true },
+      { text: "Add: blockchain-based data verification", icon: "🔗", correct: false }
+    ],
+    explanation: "Turning 'help with dashboard' into a useful prompt means: specifying the tool (Excel), the KPIs, the visual types, the data breakdowns, and asking for instructions — not buzzword-stuffing with AI/ML/blockchain."
+  }
+];
+
+var TOOL_MATCH = [
+  { task: "Research a competitor's recent projects and market position", answer: "Perplexity", why: "Perplexity searches the live web with citations — perfect for real-time competitive research." },
+  { task: "Write a 3-email follow-up sequence for non-responding customers", answer: "ChatGPT", why: "ChatGPT excels at creative writing with specific constraints. Use Custom Instructions to set your sales context." },
+  { task: "Create a sales pipeline tracker with formulas and formatting", answer: "ChatGPT", why: "ChatGPT (especially with Canvas) is great for generating Excel formulas and step-by-step instructions." },
+  { task: "Analyze and summarize a 50-page product manual", answer: "NotebookLM", why: "NotebookLM lets you upload documents and ask questions grounded in the content — no hallucination." },
+  { task: "Create a professional sales presentation in minutes", answer: "Gamma", why: "Gamma generates complete, styled presentations from a prompt — much faster than PowerPoint + AI separately." },
+  { task: "Draft a detailed technical proposal for a fleet deal", answer: "Claude", why: "Claude handles long-form structured writing well, especially for technical/professional documents." },
+  { task: "Get the latest Tamil Nadu infrastructure budget allocation data", answer: "Perplexity", why: "Perplexity searches live web data with sources. For current government data, you need real-time search, not an AI's training data." },
+  { task: "Turn complex data into a simple visual infographic", answer: "Napkin AI", why: "Napkin AI specializes in turning text/data into clean visual infographics — no design skills needed." },
+  { task: "Build a quick dashboard from Google Sheets data", answer: "ChatGPT", why: "ChatGPT can generate chart configurations, formulas, and dashboard layouts from your Sheets data." },
+  { task: "Prepare talking points before meeting an unknown client", answer: "Perplexity", why: "Perplexity can research the person/company with live web search and give you cited, current information." },
+  { task: "Generate an audio summary of a long report for your commute", answer: "NotebookLM", why: "NotebookLM's Audio Overview feature creates podcast-style summaries you can listen to on the go." },
+  { task: "Write an objection-handling playbook for your sales team", answer: "Claude", why: "Claude excels at structured, nuanced long-form content. It can build comprehensive playbooks with balanced arguments." },
+  { task: "Clean up messy CRM data with Excel formulas", answer: "ChatGPT", why: "ChatGPT is best for generating specific Excel formulas (TRIM, PROPER, SUBSTITUTE) with explanations." },
+  { task: "Create a professional quotation PDF layout", answer: "Gamma", why: "Gamma can create styled, professional document layouts quickly — better than struggling with Word formatting." },
+  { task: "Brainstorm 10 creative LinkedIn post ideas for your product", answer: "ChatGPT", why: "ChatGPT is strongest for creative brainstorming and ideation. Use it with a specific prompt structure for best results." }
+];
+
+var BUILDER = [
+  {
+    scenario: "A customer who attended a demo of the EarthMaster SXL last week hasn't responded. You want to send a follow-up email.",
+    components: {
+      role: {
+        label: "Role",
+        options: [
+          { text: "You are a senior sales executive at CAG Construction Equipments, Tamil Nadu", best: true },
+          { text: "You are an AI assistant", best: false },
+          { text: "You are a marketing manager at a tech company", best: false },
+          { text: "You are a construction equipment expert", best: false }
+        ]
+      },
+      context: {
+        label: "Context",
+        options: [
+          { text: "Customer: Rajesh, Arun Constructions, Coimbatore. Attended EarthMaster SXL demo on Monday. Seemed interested in fuel efficiency. Budget concern mentioned.", best: true },
+          { text: "A customer needs follow up after demo", best: false },
+          { text: "Customer attended a demo and needs to be contacted", best: false },
+          { text: "Rajesh from Coimbatore saw our product", best: false }
+        ]
+      },
+      output: {
+        label: "Output Format",
+        options: [
+          { text: "Write a brief, warm follow-up email (under 120 words) with a clear call-to-action", best: true },
+          { text: "Write an email", best: false },
+          { text: "Generate a comprehensive 500-word email with all product details", best: false },
+          { text: "Create a formal business letter with headers and footers", best: false }
+        ]
+      },
+      constraint: {
+        label: "Constraints",
+        options: [
+          { text: "No discounts. Reference the fuel efficiency point from the demo. Include a specific next step (site visit or call). Professional but friendly tone.", best: true },
+          { text: "Make it professional", best: false },
+          { text: "Include every product specification and technical detail", best: false },
+          { text: "Write in formal British English with academic vocabulary", best: false }
+        ]
+      }
+    }
+  },
+  {
+    scenario: "You need to create a monthly sales report from your pipeline data for the regional manager.",
+    components: {
+      role: {
+        label: "Role",
+        options: [
+          { text: "You are a data analyst preparing a sales report for the Regional Manager at CAG Construction Equipments", best: true },
+          { text: "You are ChatGPT", best: false },
+          { text: "You are a report writer", best: false },
+          { text: "You are an Excel expert", best: false }
+        ]
+      },
+      context: {
+        label: "Context",
+        options: [
+          { text: "March 2025 pipeline: 42 active deals across Tamil Nadu, Karnataka, Kerala. Total pipeline: INR 8.2 Cr. Products: EarthMaster SXL, Ajax Argo 2000/4000. Data is in the attached Excel.", best: true },
+          { text: "I have sales data that needs to be analyzed", best: false },
+          { text: "Monthly sales report needed for last month", best: false },
+          { text: "Pipeline data from our CRM system", best: false }
+        ]
+      },
+      output: {
+        label: "Output Format",
+        options: [
+          { text: "Create an email-ready report with: (1) Executive summary (3 lines), (2) Pipeline by stage table, (3) Regional breakdown, (4) Top 5 deals to watch, (5) 3 recommended actions", best: true },
+          { text: "Analyze the data and give insights", best: false },
+          { text: "Create charts and graphs", best: false },
+          { text: "Write a detailed 10-page report", best: false }
+        ]
+      },
+      constraint: {
+        label: "Constraints",
+        options: [
+          { text: "Flag deals over 21 days in Quotation/Negotiation as at-risk. Values in INR lakhs. Highlight month-over-month changes. Keep under 1 page.", best: true },
+          { text: "Make it look good", best: false },
+          { text: "Include all possible data points and metrics", best: false },
+          { text: "Use industry standard reporting format", best: false }
+        ]
+      }
+    }
+  },
+  {
+    scenario: "A large infrastructure company wants to buy 10 machines. You want AI to help you build a compelling fleet deal proposal.",
+    components: {
+      role: {
+        label: "Role",
+        options: [
+          { text: "You are a senior sales strategist at CAG Construction Equipments specializing in fleet deals", best: true },
+          { text: "You are a business consultant", best: false },
+          { text: "You are an AI writing assistant", best: false },
+          { text: "You are a construction equipment salesperson", best: false }
+        ]
+      },
+      context: {
+        label: "Context",
+        options: [
+          { text: "Prospect: NCC Infrastructure, NHAI highway project (NH-44). Need: 6x EarthMaster SXL + 4x Ajax Argo 4000. Competitor quoting on same deal. Budget: ~INR 3 Cr. Decision by end of month.", best: true },
+          { text: "Big company wants to buy many machines from us", best: false },
+          { text: "Fleet deal opportunity for 10 machines", best: false },
+          { text: "Customer comparing us with a competitor for a highway project", best: false }
+        ]
+      },
+      output: {
+        label: "Output Format",
+        options: [
+          { text: "Create a proposal with: (1) Fleet pricing breakdown, (2) Service package with dedicated technician, (3) Operator training bundle, (4) 5-year TCO comparison vs split-vendor, (5) Risk analysis of mixing brands", best: true },
+          { text: "Write a sales proposal", best: false },
+          { text: "Create a PowerPoint presentation", best: false },
+          { text: "Generate a price list with discounts", best: false }
+        ]
+      },
+      constraint: {
+        label: "Constraints",
+        options: [
+          { text: "No more than 10% fleet discount. Emphasize single-vendor advantage (spare parts, service, training). Include ROI calculation. Tone: confident, data-driven, not desperate.", best: true },
+          { text: "Make it persuasive", best: false },
+          { text: "Offer maximum possible discount to win the deal", best: false },
+          { text: "Keep it short and simple", best: false }
+        ]
+      }
+    }
+  }
+];
+
+var BOSS_SCENARIOS = [
+  {
+    title: "THE HOSTILE NEGOTIATOR",
+    text: "A customer demands 15% discount on 2x EarthMaster SXL, threatens to switch to JCB, says your after-sales service in rural Erode is 'non-existent', and wants 90-day payment terms (you can only offer 30 days).",
+    roles: ["Senior Sales Consultant at CAG", "Negotiation specialist for heavy equipment", "Regional Sales Manager, Tamil Nadu", "Customer success advisor"],
+    bestRole: 0,
+    contextHint: "Mention: the specific customer objections, your constraints (30 days max, no 15% discount), and what outcome you want...",
+    outputs: ["Counter-proposal + objection responses + negotiation strategy + follow-up plan", "A polite email declining the discount", "A comparison table of your products vs JCB", "A list of all available discounts"],
+    bestOutput: 0,
+    constraints: [
+      { text: "Hold margin — max 5% fleet discount", correct: true },
+      { text: "Address Erode service gap with specific solution", correct: true },
+      { text: "Offer the 15% discount to keep the customer", correct: false },
+      { text: "Acknowledge JCB strengths honestly, then redirect", correct: true },
+      { text: "Propose 45-day terms as compromise (not 90)", correct: true },
+      { text: "Trash-talk JCB to change their mind", correct: false },
+      { text: "Include value-adds (training, extended warranty)", correct: true },
+      { text: "Ignore the service complaint", correct: false }
+    ]
+  },
+  {
+    title: "THE FLEET COMEBACK",
+    text: "You lost VGN Developers (Madurai) to JCB 6 months ago — they bought 3x JCB 3DX units. Now you hear two of their JCBs have hydraulic issues and downtime is costing them INR 2 lakhs/week. Time to win them back.",
+    roles: ["Senior Sales Executive at CAG, specializing in fleet conversions", "Construction equipment consultant", "Marketing communications manager", "Technical support engineer"],
+    bestRole: 0,
+    contextHint: "Mention: VGN Developers, Madurai, their JCB issues, your goal to win them back without being arrogant...",
+    outputs: ["Re-engagement strategy: outreach message + value proposition + fleet transition offer + timeline", "A price comparison document", "A technical report on JCB hydraulic problems", "A generic sales brochure"],
+    bestOutput: 0,
+    constraints: [
+      { text: "Confident tone — not gloating about JCB failures", correct: true },
+      { text: "Lead with reliability data for EarthMaster SXL", correct: true },
+      { text: "Mock JCB's quality problems in the message", correct: false },
+      { text: "Offer a trial/demo period to reduce risk", correct: true },
+      { text: "Include downtime cost calculation (their INR 2L/week loss)", correct: true },
+      { text: "Demand immediate purchase decision", correct: false },
+      { text: "Propose phased transition (replace 1 JCB first)", correct: true },
+      { text: "Offer 30% discount to poach the customer", correct: false }
+    ]
+  }
+];
+
+var TOOL_ICONS = {
+  'ChatGPT': '💬',
+  'Gemini': '✨',
+  'Perplexity': '🔍',
+  'Claude': '🟠',
+  'NotebookLM': '📓',
+  'Gamma': '🎨',
+  'Napkin AI': '✏️'
+};
+
+var MODE_NAMES = {
+  roulette: 'Prompt Roulette',
+  fix: 'Fix the Prompt',
+  toolmatch: 'Tool Match',
+  builder: 'Prompt Builder',
+  boss: 'Boss Battle'
+};
+
+// ===================================================================
+// STATE
+// ===================================================================
+
+var state = {
+  player: null,
+  mode: null,
+  round: 0,
+  score: 0,
+  roundScore: 0,
+  totalByMode: {},
+  timerInterval: null,
+  timeLeft: 0,
+  answered: false,
+  selectedChips: [],
+  builderSelections: {},
+  bossSelections: {}
+};
+
+// ===================================================================
+// DOM HELPERS
+// ===================================================================
+
+function $(id) { return document.getElementById(id); }
+function show(id) { $(id).classList.remove('hidden'); $(id).style.display = ''; }
+function hide(id) { $(id).classList.add('hidden'); }
+
+function showView(viewId) {
+  ['view-setup', 'view-modes', 'view-game', 'view-result'].forEach(function(v) {
+    var el = $(v);
+    if (v === viewId) { el.classList.remove('hidden'); if (v === 'view-game') el.classList.add('active'); else el.style.display = ''; }
+    else { el.classList.add('hidden'); if (v === 'view-game') el.classList.remove('active'); }
+  });
+}
+
+// ===================================================================
+// PLAYER SETUP
+// ===================================================================
+
+function initSetup() {
+  document.querySelectorAll('.avatar-option').forEach(function(el) {
+    el.addEventListener('click', function() {
+      document.querySelectorAll('.avatar-option').forEach(function(a) { a.classList.remove('selected'); });
+      el.classList.add('selected');
+    });
+  });
+  $('btn-join').addEventListener('click', joinArena);
+  $('btn-reset').addEventListener('click', resetArena);
+  $('btn-back').addEventListener('click', exitGame);
+  $('btn-next').addEventListener('click', nextRound);
+  $('btn-play-again').addEventListener('click', function() { showView('view-modes'); });
+
+  document.querySelectorAll('.mode-card').forEach(function(card) {
+    card.addEventListener('click', function() { startMode(card.dataset.mode); });
+  });
+
+  // Load saved player
+  try {
+    var saved = localStorage.getItem('cag_arena_v2');
+    if (saved) {
+      var s = JSON.parse(saved);
+      state.player = s.player;
+      state.totalByMode = s.totalByMode || {};
+      state.score = s.score || 0;
+    }
+  } catch(e) {}
+
+  if (state.player) {
+    showView('view-modes');
+    $('player-display').textContent = state.player.avatar + ' ' + state.player.name;
+  }
+  updateLB();
+}
+
+function joinArena() {
+  var name = $('player-name').value.trim();
+  var avatarEl = document.querySelector('.avatar-option.selected');
+  if (!name) { $('setup-error').textContent = 'Enter your name'; $('setup-error').style.display = 'block'; return; }
+  if (!avatarEl) { $('setup-error').textContent = 'Pick an avatar'; $('setup-error').style.display = 'block'; return; }
+  $('setup-error').style.display = 'none';
+  state.player = { name: name, avatar: avatarEl.dataset.avatar };
+  state.score = 0;
+  state.totalByMode = {};
+  saveState();
+  updateLB();
+  $('player-display').textContent = state.player.avatar + ' ' + state.player.name;
+  showView('view-modes');
+}
+
+function saveState() {
+  localStorage.setItem('cag_arena_v2', JSON.stringify({
+    player: state.player, score: state.score, totalByMode: state.totalByMode
+  }));
+}
+
+function resetArena() {
+  if (confirm('Reset ALL scores? This cannot be undone.')) {
+    localStorage.removeItem('cag_arena_v2');
+    localStorage.removeItem('cag_arena_lb_v2');
+    state = { player: null, mode: null, round: 0, score: 0, roundScore: 0, totalByMode: {}, timerInterval: null, timeLeft: 0, answered: false, selectedChips: [], builderSelections: {}, bossSelections: {} };
+    updateLB();
+    showView('view-setup');
+  }
+}
+
+// ===================================================================
+// LEADERBOARD
+// ===================================================================
+
+function getLevel(score) {
+  if (score >= 400) return { name: 'AI Master', cls: 'level-master' };
+  if (score >= 150) return { name: 'Pro', cls: 'level-pro' };
+  return { name: 'Apprentice', cls: 'level-apprentice' };
+}
+
+function updateLB() {
+  var lb = JSON.parse(localStorage.getItem('cag_arena_lb_v2') || '[]');
+  if (state.player) {
+    var found = false;
+    lb.forEach(function(e) {
+      if (e.name === state.player.name) { e.score = state.score; e.avatar = state.player.avatar; found = true; }
+    });
+    if (!found && state.score > 0) lb.push({ name: state.player.name, avatar: state.player.avatar, score: state.score });
+    lb.sort(function(a, b) { return b.score - a.score; });
+    localStorage.setItem('cag_arena_lb_v2', JSON.stringify(lb));
+  }
+  var tbody = $('lb-body');
+  if (!lb.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-dim" style="padding:24px">No scores yet</td></tr>'; return; }
+  tbody.innerHTML = lb.map(function(e, i) {
+    var lvl = getLevel(e.score);
+    return '<tr' + (i === 0 ? ' class="rank-1"' : '') + '>' +
+      '<td class="lb-rank">' + (i+1) + '</td>' +
+      '<td class="lb-avatar">' + e.avatar + '</td>' +
+      '<td class="lb-name">' + e.name + '</td>' +
+      '<td class="lb-score">' + e.score + '</td>' +
+      '<td><span class="lb-level ' + lvl.cls + '">' + lvl.name + '</span></td></tr>';
+  }).join('');
+}
+
+// ===================================================================
+// GAME FLOW
+// ===================================================================
+
+function startMode(mode) {
+  state.mode = mode;
+  state.round = 0;
+  state.roundScore = 0;
+  state.answered = false;
+  $('game-mode-name').textContent = MODE_NAMES[mode];
+  showView('view-game');
+  loadRound();
+}
+
+function exitGame() {
+  clearInterval(state.timerInterval);
+  showView('view-modes');
+}
+
+function getTotal() {
+  if (state.mode === 'roulette') return ROULETTE.length;
+  if (state.mode === 'fix') return FIX_SCENARIOS.length;
+  if (state.mode === 'toolmatch') return TOOL_MATCH.length;
+  if (state.mode === 'builder') return BUILDER.length;
+  if (state.mode === 'boss') return BOSS_SCENARIOS.length;
+  return 0;
+}
+
+function loadRound() {
+  var total = getTotal();
+  if (state.round >= total) { showResult(); return; }
+  state.answered = false;
+  state.selectedChips = [];
+  state.builderSelections = {};
+  state.bossSelections = {};
+  $('game-round-info').textContent = 'Round ' + (state.round + 1) + ' / ' + total;
+  $('progress-fill').style.width = ((state.round / total) * 100) + '%';
+  $('game-feedback').className = 'feedback';
+  $('game-feedback').textContent = '';
+  hide('game-next');
+
+  if (state.mode === 'roulette') loadRoulette();
+  else if (state.mode === 'fix') loadFix();
+  else if (state.mode === 'toolmatch') loadToolMatch();
+  else if (state.mode === 'builder') loadBuilder();
+  else if (state.mode === 'boss') loadBoss();
+}
+
+function nextRound() {
+  state.round++;
+  loadRound();
+}
+
+function showResult() {
+  clearInterval(state.timerInterval);
+  state.totalByMode[state.mode] = (state.totalByMode[state.mode] || 0) + state.roundScore;
+  state.score = Object.keys(state.totalByMode).reduce(function(sum, k) { return sum + state.totalByMode[k]; }, 0);
+  saveState();
+  updateLB();
+
+  $('result-score').textContent = state.roundScore;
+  $('result-label').textContent = 'points in ' + MODE_NAMES[state.mode];
+  $('result-breakdown').innerHTML =
+    '<div class="result-row"><span class="r-label">This round</span><span class="r-value">+' + state.roundScore + '</span></div>' +
+    '<div class="result-row"><span class="r-label">Total score</span><span class="r-value">' + state.score + '</span></div>' +
+    '<div class="result-row"><span class="r-label">Level</span><span class="r-value">' + getLevel(state.score).name + '</span></div>';
+  showView('view-result');
+  state.roundScore = 0;
+  spawnConfetti();
+}
+
+// ===================================================================
+// TIMER
+// ===================================================================
+
+function startTimer(seconds) {
+  clearInterval(state.timerInterval);
+  state.timeLeft = seconds;
+  var total = seconds;
+  updateTimerUI(seconds, total);
+  state.timerInterval = setInterval(function() {
+    state.timeLeft--;
+    updateTimerUI(state.timeLeft, total);
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      if (!state.answered) autoAnswer();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(left, total) {
+  var pct = (left / total) * 100;
+  var fill = $('timer-fill');
+  fill.style.width = pct + '%';
+  fill.className = 'timer-fill' + (pct < 20 ? ' danger' : pct < 40 ? ' warning' : '');
+  $('timer-text').textContent = left + 's';
+}
+
+function autoAnswer() {
+  if (state.mode === 'roulette') submitRoulette(-1);
+  else if (state.mode === 'toolmatch') submitToolMatch('');
+  else if (state.mode === 'fix') submitFix();
+  else if (state.mode === 'builder') submitBuilder();
+  else if (state.mode === 'boss') submitBoss();
+}
+
+// ===================================================================
+// MODE 1: PROMPT ROULETTE
+// ===================================================================
+
+function loadRoulette() {
+  var q = ROULETTE[state.round];
+  var html = '<div class="scenario-card"><div class="scenario-label">Scenario</div><div class="scenario-text">' + q.scenario + '</div></div>';
+  html += '<p style="font-family:Outfit,sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:12px; color:var(--orange)">Which prompt would work best?</p>';
+  html += '<div class="options-grid">';
+  var letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach(function(opt, i) {
+    html += '<div class="option-card" data-idx="' + i + '"><div class="option-letter">' + letters[i] + '</div><div class="option-text">' + escapeHtml(opt) + '</div></div>';
+  });
+  html += '</div>';
+  $('game-content').innerHTML = html;
+  document.querySelectorAll('.option-card').forEach(function(card) {
+    card.addEventListener('click', function() { if (!state.answered) submitRoulette(parseInt(card.dataset.idx)); });
+  });
+  startTimer(15);
+}
+
+function submitRoulette(idx) {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  var q = ROULETTE[state.round];
+  var cards = document.querySelectorAll('.option-card');
+  cards.forEach(function(c) {
+    c.classList.add('disabled');
+    var ci = parseInt(c.dataset.idx);
+    if (ci === q.correct) c.classList.add('correct');
+    else if (ci === idx) c.classList.add('wrong');
+  });
+  var pts = 0;
+  var fb = $('game-feedback');
+  if (idx === q.correct) {
+    pts = 10 + Math.max(0, state.timeLeft);
+    fb.className = 'feedback correct';
+    fb.textContent = 'Correct! +' + pts + ' pts — ' + q.explanation;
+    showScorePop('+' + pts);
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = (idx === -1 ? "Time's up! " : 'Not quite. ') + q.explanation;
+  }
+  state.roundScore += pts;
+  show('game-next');
+}
+
+// ===================================================================
+// MODE 2: FIX THE PROMPT
+// ===================================================================
+
+function loadFix() {
+  var sc = FIX_SCENARIOS[state.round];
+  var html = '<div class="bad-prompt-box"><div class="bad-label">Bad Prompt</div><div class="bad-text">' + escapeHtml(sc.badPrompt) + '</div></div>';
+  html += '<div class="bad-output-box"><div class="out-label">AI Output</div><div class="out-text">' + escapeHtml(sc.badOutput) + '</div></div>';
+  html += '<div class="scenario-card"><div class="scenario-label">Your Task</div><div class="scenario-text">' + sc.task + '</div></div>';
+  html += '<p class="ingredients-label">Tap to select the right ingredients (pick wisely — wrong picks lose points):</p>';
+  html += '<div class="chip-tray" id="chip-tray">';
+  sc.ingredients.forEach(function(ing, i) {
+    html += '<div class="chip" data-idx="' + i + '"><span class="chip-icon">' + ing.icon + '</span> ' + escapeHtml(ing.text) + '</div>';
+  });
+  html += '</div>';
+  html += '<button class="btn btn-primary btn-full mt-20" id="btn-submit-fix">Submit Selection</button>';
+  $('game-content').innerHTML = html;
+  state.selectedChips = [];
+  document.querySelectorAll('.chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      if (state.answered) return;
+      var idx = parseInt(chip.dataset.idx);
+      var pos = state.selectedChips.indexOf(idx);
+      if (pos > -1) { state.selectedChips.splice(pos, 1); chip.classList.remove('selected'); }
+      else { state.selectedChips.push(idx); chip.classList.add('selected'); }
+    });
+  });
+  $('btn-submit-fix').addEventListener('click', submitFix);
+  startTimer(45);
+}
+
+function submitFix() {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  var sc = FIX_SCENARIOS[state.round];
+  var correctCount = 0; var wrongCount = 0; var totalCorrect = 0;
+  sc.ingredients.forEach(function(ing, i) {
+    if (ing.correct) totalCorrect++;
+    var chip = document.querySelector('.chip[data-idx="' + i + '"]');
+    var wasSelected = state.selectedChips.indexOf(i) > -1;
+    if (ing.correct && wasSelected) { chip.classList.add('correct-chip'); chip.classList.remove('selected'); correctCount++; }
+    else if (ing.correct && !wasSelected) { chip.classList.add('correct-chip'); }
+    else if (!ing.correct && wasSelected) { chip.classList.add('wrong-chip'); chip.classList.remove('selected'); wrongCount++; }
+  });
+  var pts = Math.max(0, (correctCount * 6) - (wrongCount * 4));
+  var fb = $('game-feedback');
+  if (correctCount === totalCorrect && wrongCount === 0) {
+    fb.className = 'feedback correct';
+    fb.textContent = 'Perfect! All correct ingredients selected! +' + pts + ' pts — ' + sc.explanation;
+    showScorePop('+' + pts);
+  } else {
+    fb.className = 'feedback ' + (pts > 10 ? 'correct' : 'wrong');
+    fb.textContent = correctCount + '/' + totalCorrect + ' correct, ' + wrongCount + ' wrong picks. +' + pts + ' pts — ' + sc.explanation;
+    if (pts > 0) showScorePop('+' + pts);
+  }
+  state.roundScore += pts;
+  var submitBtn = $('btn-submit-fix');
+  if (submitBtn) submitBtn.style.display = 'none';
+  show('game-next');
+}
+
+// ===================================================================
+// MODE 3: TOOL MATCH
+// ===================================================================
+
+function loadToolMatch() {
+  var q = TOOL_MATCH[state.round];
+  var html = '<div class="tool-scenario"><div class="task-text">' + escapeHtml(q.task) + '</div></div>';
+  html += '<p style="font-family:Outfit,sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:12px; color:var(--orange)">Which tool is best for this?</p>';
+  html += '<div class="tool-grid">';
+  Object.keys(TOOL_ICONS).forEach(function(tool) {
+    html += '<div class="tool-btn" data-tool="' + tool + '"><span class="tool-icon">' + TOOL_ICONS[tool] + '</span><span class="tool-name">' + tool + '</span></div>';
+  });
+  html += '</div>';
+  $('game-content').innerHTML = html;
+  document.querySelectorAll('.tool-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() { if (!state.answered) submitToolMatch(btn.dataset.tool); });
+  });
+  startTimer(10);
+}
+
+function submitToolMatch(selected) {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  var q = TOOL_MATCH[state.round];
+  document.querySelectorAll('.tool-btn').forEach(function(btn) {
+    btn.classList.add('disabled');
+    if (btn.dataset.tool === q.answer) btn.classList.add('correct');
+    else if (btn.dataset.tool === selected) btn.classList.add('wrong');
+  });
+  var pts = 0;
+  var fb = $('game-feedback');
+  if (selected === q.answer) {
+    pts = 8 + Math.max(0, state.timeLeft);
+    fb.className = 'feedback correct';
+    fb.textContent = 'Correct! +' + pts + ' pts — ' + q.why;
+    showScorePop('+' + pts);
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = (selected === '' ? "Time's up! " : 'Not quite. ') + 'Best tool: ' + q.answer + '. ' + q.why;
+  }
+  state.roundScore += pts;
+  show('game-next');
+}
+
+// ===================================================================
+// MODE 4: PROMPT BUILDER
+// ===================================================================
+
+function loadBuilder() {
+  var b = BUILDER[state.round];
+  var html = '<div class="builder-scenario"><div class="scenario-label" style="color:var(--violet)">Scenario</div><div class="scenario-text">' + escapeHtml(b.scenario) + '</div></div>';
+  html += '<p style="font-family:Outfit,sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:16px; color:var(--violet)">Build the best prompt — pick one option per category:</p>';
+  var keys = ['role', 'context', 'output', 'constraint'];
+  keys.forEach(function(key) {
+    var comp = b.components[key];
+    html += '<div class="builder-row"><div class="builder-label">' + comp.label + '</div><div class="builder-options">';
+    comp.options.forEach(function(opt, i) {
+      html += '<div class="builder-opt" data-key="' + key + '" data-idx="' + i + '">' + escapeHtml(opt.text) + '</div>';
+    });
+    html += '</div></div>';
+  });
+  html += '<div class="assembled-prompt" id="assembled-preview"><span style="color:var(--text-dim)">Your prompt will appear here as you select components...</span></div>';
+  html += '<button class="btn btn-primary btn-full mt-20" id="btn-submit-builder">Submit Prompt</button>';
+  $('game-content').innerHTML = html;
+  state.builderSelections = {};
+  document.querySelectorAll('.builder-opt').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      if (state.answered) return;
+      var key = opt.dataset.key;
+      document.querySelectorAll('.builder-opt[data-key="' + key + '"]').forEach(function(o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      state.builderSelections[key] = parseInt(opt.dataset.idx);
+      updateBuilderPreview();
+    });
+  });
+  $('btn-submit-builder').addEventListener('click', submitBuilder);
+  startTimer(60);
+}
+
+function updateBuilderPreview() {
+  var b = BUILDER[state.round];
+  var parts = [];
+  var keys = ['role', 'context', 'output', 'constraint'];
+  keys.forEach(function(key) {
+    if (state.builderSelections[key] !== undefined) {
+      var comp = b.components[key];
+      var text = comp.options[state.builderSelections[key]].text;
+      parts.push('<span class="highlight">[' + comp.label + ']</span> ' + escapeHtml(text));
+    }
+  });
+  $('assembled-preview').innerHTML = parts.length ? parts.join('\n\n') : '<span style="color:var(--text-dim)">Select components to build your prompt...</span>';
+}
+
+function submitBuilder() {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  var b = BUILDER[state.round];
+  var keys = ['role', 'context', 'output', 'constraint'];
+  var correctCount = 0;
+  keys.forEach(function(key) {
+    var comp = b.components[key];
+    var selectedIdx = state.builderSelections[key];
+    document.querySelectorAll('.builder-opt[data-key="' + key + '"]').forEach(function(opt, i) {
+      if (comp.options[i].best) opt.classList.add('correct-opt');
+      else if (i === selectedIdx && !comp.options[i].best) opt.classList.add('wrong-opt');
+    });
+    if (selectedIdx !== undefined && comp.options[selectedIdx].best) correctCount++;
+  });
+  var pts = correctCount * 8;
+  var fb = $('game-feedback');
+  if (correctCount === 4) {
+    fb.className = 'feedback correct';
+    fb.textContent = 'Perfect prompt! All 4 components optimal. +' + pts + ' pts';
+    showScorePop('+' + pts);
+  } else {
+    fb.className = 'feedback ' + (correctCount >= 2 ? 'correct' : 'wrong');
+    fb.textContent = correctCount + '/4 optimal choices. +' + pts + ' pts. The highlighted green options show the best combination.';
+    if (pts > 0) showScorePop('+' + pts);
+  }
+  state.roundScore += pts;
+  var submitBtn = $('btn-submit-builder');
+  if (submitBtn) submitBtn.style.display = 'none';
+  show('game-next');
+}
+
+// ===================================================================
+// MODE 5: BOSS BATTLE
+// ===================================================================
+
+function loadBoss() {
+  var b = BOSS_SCENARIOS[state.round];
+  var html = '<div class="boss-scenario"><div class="boss-title">👹 ' + b.title + '</div><div class="boss-text">' + escapeHtml(b.text) + '</div></div>';
+
+  // Step 1: Role
+  html += '<div class="boss-step"><div class="step-label">Step 1: Pick Your Role</div><div class="step-options">';
+  b.roles.forEach(function(r, i) {
+    html += '<div class="step-opt" data-step="role" data-idx="' + i + '">' + escapeHtml(r) + '</div>';
+  });
+  html += '</div></div>';
+
+  // Step 2: Context
+  html += '<div class="boss-step"><div class="step-label">Step 2: Add Context (1-2 lines)</div>';
+  html += '<textarea class="boss-context-input" id="boss-context" placeholder="' + escapeHtml(b.contextHint) + '"></textarea></div>';
+
+  // Step 3: Output
+  html += '<div class="boss-step"><div class="step-label">Step 3: Pick Output Format</div><div class="step-options">';
+  b.outputs.forEach(function(o, i) {
+    html += '<div class="step-opt" data-step="output" data-idx="' + i + '">' + escapeHtml(o) + '</div>';
+  });
+  html += '</div></div>';
+
+  // Step 4: Constraints
+  html += '<div class="boss-step"><div class="step-label">Step 4: Select Constraints (pick the good ones)</div><div class="boss-checkboxes">';
+  b.constraints.forEach(function(c, i) {
+    html += '<div class="boss-check" data-idx="' + i + '">' + escapeHtml(c.text) + '</div>';
+  });
+  html += '</div></div>';
+
+  // Assembled
+  html += '<div class="assembled-prompt" id="boss-preview"><span style="color:var(--text-dim)">Your assembled prompt appears here...</span></div>';
+  html += '<div style="display:flex; gap:12px; flex-wrap:wrap;">';
+  html += '<button class="btn btn-primary" id="btn-submit-boss" style="flex:1">Submit & Score</button>';
+  html += '<button class="btn btn-secondary" id="btn-copy-boss" style="flex:1">Copy Prompt</button>';
+  html += '</div>';
+
+  $('game-content').innerHTML = html;
+  state.bossSelections = { role: null, output: null, constraints: [], context: '' };
+
+  // Role/Output clicks
+  document.querySelectorAll('.step-opt').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      if (state.answered) return;
+      var step = opt.dataset.step;
+      document.querySelectorAll('.step-opt[data-step="' + step + '"]').forEach(function(o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      state.bossSelections[step] = parseInt(opt.dataset.idx);
+      updateBossPreview();
+    });
+  });
+
+  // Constraint checkboxes
+  document.querySelectorAll('.boss-check').forEach(function(chk) {
+    chk.addEventListener('click', function() {
+      if (state.answered) return;
+      chk.classList.toggle('selected');
+      var idx = parseInt(chk.dataset.idx);
+      var pos = state.bossSelections.constraints.indexOf(idx);
+      if (pos > -1) state.bossSelections.constraints.splice(pos, 1);
+      else state.bossSelections.constraints.push(idx);
+      updateBossPreview();
+    });
+  });
+
+  // Context input
+  $('boss-context').addEventListener('input', function() {
+    state.bossSelections.context = this.value;
+    updateBossPreview();
+  });
+
+  $('btn-submit-boss').addEventListener('click', submitBoss);
+  $('btn-copy-boss').addEventListener('click', function() {
+    var text = $('boss-preview').textContent;
+    navigator.clipboard.writeText(text).catch(function(){});
+  });
+
+  startTimer(120);
+}
+
+function updateBossPreview() {
+  var b = BOSS_SCENARIOS[state.round];
+  var parts = [];
+  if (state.bossSelections.role !== null) parts.push('[Role] ' + b.roles[state.bossSelections.role]);
+  if (state.bossSelections.context) parts.push('[Context] ' + state.bossSelections.context);
+  if (state.bossSelections.output !== null) parts.push('[Output] ' + b.outputs[state.bossSelections.output]);
+  if (state.bossSelections.constraints.length) {
+    var cTexts = state.bossSelections.constraints.map(function(i) { return '- ' + b.constraints[i].text; });
+    parts.push('[Constraints]\n' + cTexts.join('\n'));
+  }
+  $('boss-preview').textContent = parts.length ? parts.join('\n\n') : 'Select components to build your prompt...';
+}
+
+function submitBoss() {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  var b = BOSS_SCENARIOS[state.round];
+  var pts = 0;
+
+  // Score role (10 pts)
+  if (state.bossSelections.role === b.bestRole) pts += 10;
+  document.querySelectorAll('.step-opt[data-step="role"]').forEach(function(opt) {
+    if (parseInt(opt.dataset.idx) === b.bestRole) opt.style.borderColor = 'var(--green)';
+  });
+
+  // Score context (10 pts if they typed something meaningful)
+  if (state.bossSelections.context.length > 20) pts += 10;
+
+  // Score output (10 pts)
+  if (state.bossSelections.output === b.bestOutput) pts += 10;
+  document.querySelectorAll('.step-opt[data-step="output"]').forEach(function(opt) {
+    if (parseInt(opt.dataset.idx) === b.bestOutput) opt.style.borderColor = 'var(--green)';
+  });
+
+  // Score constraints (5 pts each correct, -3 each wrong)
+  var cCorrect = 0; var cWrong = 0;
+  b.constraints.forEach(function(c, i) {
+    var el = document.querySelector('.boss-check[data-idx="' + i + '"]');
+    var wasSelected = state.bossSelections.constraints.indexOf(i) > -1;
+    if (c.correct) { el.style.borderColor = 'var(--green)'; el.style.color = 'var(--green)'; if (wasSelected) cCorrect++; }
+    else if (wasSelected) { el.style.borderColor = 'var(--red)'; el.style.color = 'var(--red)'; cWrong++; }
+  });
+  pts += Math.max(0, (cCorrect * 5) - (cWrong * 3));
+
+  var fb = $('game-feedback');
+  fb.className = 'feedback ' + (pts >= 30 ? 'correct' : 'wrong');
+  fb.textContent = 'Score: +' + pts + ' pts. Role: ' + (state.bossSelections.role === b.bestRole ? 'optimal' : 'suboptimal') +
+    '. Output: ' + (state.bossSelections.output === b.bestOutput ? 'optimal' : 'suboptimal') +
+    '. Constraints: ' + cCorrect + ' correct, ' + cWrong + ' wrong picks.';
+  if (pts > 0) showScorePop('+' + pts);
+  state.roundScore += pts;
+  $('btn-submit-boss').style.display = 'none';
+  show('game-next');
+}
+
+// ===================================================================
+// EFFECTS
+// ===================================================================
+
+function showScorePop(text) {
+  var el = $('score-pop');
+  el.textContent = text;
+  el.classList.add('show');
+  setTimeout(function() { el.classList.remove('show'); }, 1200);
+}
+
+function spawnConfetti() {
+  var colors = ['#f97316', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444'];
+  for (var i = 0; i < 40; i++) {
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 1.5) + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    document.body.appendChild(piece);
+    setTimeout(function() { piece.remove(); }, 4000);
+  }
+}
+
+function escapeHtml(str) {
+  var div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ===================================================================
+// INIT
+// ===================================================================
+initSetup();
+</script>
+</body>
+</html>

@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop — CAG Construction Equipments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1a1a2e; background: #fafbfe; line-height: 1.75;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== COLORS ===== */
+:root {
+  --navy: #0f1729;
+  --navy-light: #1e2a4a;
+  --navy-mid: #2d3f65;
+  --orange: #f97316;
+  --orange-light: #fb923c;
+  --orange-glow: rgba(249,115,22,0.15);
+  --amber: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --violet: #8b5cf6;
+  --bg: #fafbfe;
+  --bg-warm: #fefcf9;
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --text-light: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e8ecf4;
+  --border-light: #f1f5f9;
+  --shadow-sm: 0 1px 3px rgba(15,23,41,0.04), 0 1px 2px rgba(15,23,41,0.06);
+  --shadow-md: 0 4px 16px rgba(15,23,41,0.06), 0 2px 4px rgba(15,23,41,0.04);
+  --shadow-lg: 0 12px 40px rgba(15,23,41,0.08), 0 4px 12px rgba(15,23,41,0.04);
+  --shadow-glow: 0 0 40px rgba(249,115,22,0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+/* ===== LAYOUT ===== */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 272px; height: 100vh;
+  background: var(--navy); color: #fff; overflow-y: auto; z-index: 100;
+  padding: 0; scrollbar-width: thin; scrollbar-color: var(--navy-light) var(--navy);
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 10px; }
+.sidebar .logo {
+  padding: 28px 24px 24px; margin-bottom: 8px;
+  background: linear-gradient(180deg, rgba(249,115,22,0.08) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar .logo h2 {
+  font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800;
+  color: #fff; letter-spacing: -0.3px;
+}
+.sidebar .logo h2 span { color: var(--orange); }
+.sidebar .logo p { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 4px; font-weight: 400; letter-spacing: 0.2px; }
+.sidebar nav a {
+  display: flex; align-items: center; padding: 9px 24px; color: rgba(255,255,255,0.55);
+  text-decoration: none; font-size: 0.8rem; transition: all 0.2s ease;
+  border-left: 2px solid transparent; font-weight: 400;
+}
+.sidebar nav a:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.04); }
+.sidebar nav a.active {
+  color: #fff; border-left-color: var(--orange);
+  background: linear-gradient(90deg, rgba(249,115,22,0.1) 0%, transparent 100%);
+  font-weight: 600;
+}
+.sidebar nav .nav-group {
+  padding: 20px 24px 6px; font-size: 0.6rem; text-transform: uppercase;
+  letter-spacing: 2px; color: rgba(255,255,255,0.25); font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+}
+
+.main { margin-left: 272px; padding: 0; min-height: 100vh; }
+.section { padding: 72px 56px; max-width: 980px; margin: 0 auto; }
+.section + .section { border-top: 1px solid var(--border-light); }
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--navy);
+  color: #fff; padding: 100px 56px 88px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(249,115,22,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(59,130,246,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px
+  );
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 900;
+  margin-bottom: 16px; position: relative; letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero .subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.6); margin-bottom: 12px; position: relative; font-weight: 400; }
+.hero .meta {
+  font-size: 0.82rem; color: var(--orange); font-weight: 600; position: relative;
+  font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h2 {
+  font-family: 'Outfit', sans-serif; font-size: 2rem; color: var(--navy);
+  margin-bottom: 24px; font-weight: 800; letter-spacing: -0.5px;
+}
+h2 .section-num {
+  color: var(--orange); margin-right: 10px;
+  font-size: 0.85em; font-weight: 700; opacity: 0.8;
+}
+h3 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; color: var(--navy); margin: 36px 0 14px; font-weight: 700; letter-spacing: -0.3px; }
+h4 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: var(--text); margin: 28px 0 10px; font-weight: 700; }
+p { margin-bottom: 16px; color: var(--text); }
+ul, ol { margin: 0 0 16px 24px; }
+li { margin-bottom: 6px; color: var(--text); }
+li::marker { color: var(--text-muted); }
+strong { color: var(--navy); font-weight: 600; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: var(--navy); }
+
+/* ===== TABLES ===== */
+table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.88rem; }
+th {
+  background: var(--navy); color: #fff; padding: 14px 18px; text-align: left;
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.78rem;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+td { padding: 12px 18px; border-bottom: 1px solid var(--border-light); color: var(--text); }
+tr:nth-child(even) td { background: #f8fafd; }
+tr:hover td { background: #f0f4fa; }
+
+/* ===== PROMPT BOX ===== */
+.prompt-box {
+  background: #0f1729; color: #c9d1d9; padding: 22px 26px;
+  border-radius: var(--radius-md); margin: 16px 0 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem; line-height: 1.65; position: relative;
+  white-space: pre-wrap; word-wrap: break-word;
+  border: 1px solid rgba(249,115,22,0.2); border-left: 3px solid var(--orange);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.prompt-box::before {
+  content: 'PROMPT'; position: absolute; top: -10px; left: 16px;
+  background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff;
+  font-size: 0.6rem; font-weight: 700; padding: 3px 12px;
+  border-radius: 6px; font-family: 'Outfit', sans-serif; letter-spacing: 1.2px;
+}
+.prompt-box.system { border-left-color: var(--navy-mid); border-color: rgba(45,63,101,0.3); }
+.prompt-box.system::before { content: 'SYSTEM PROMPT'; background: linear-gradient(135deg, var(--navy-light), var(--navy)); }
+.prompt-box.output { border-left-color: var(--green); border-color: rgba(16,185,129,0.2); }
+.prompt-box.output::before { content: 'AI OUTPUT'; background: linear-gradient(135deg, var(--green), #059669); }
+.prompt-box.weak { border-left-color: var(--red); border-color: rgba(239,68,68,0.2); }
+.prompt-box.weak::before { content: 'WEAK PROMPT'; background: linear-gradient(135deg, var(--red), #dc2626); }
+
+/* ===== CALLOUT BOXES ===== */
+.callout {
+  padding: 22px 26px; border-radius: var(--radius-md); margin: 24px 0;
+  border-left: 3px solid; font-size: 0.9rem; position: relative;
+}
+.callout-title {
+  font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 8px;
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px;
+}
+.callout.exercise { background: linear-gradient(135deg, #fff7ed, #fefce8); border-color: var(--orange); }
+.callout.exercise .callout-title { color: var(--orange); }
+.callout.tip { background: linear-gradient(135deg, #eff6ff, #f0f9ff); border-color: var(--blue); }
+.callout.tip .callout-title { color: var(--blue); }
+.callout.warning { background: linear-gradient(135deg, #fef2f2, #fff1f2); border-color: var(--red); }
+.callout.warning .callout-title { color: var(--red); }
+.callout.success { background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border-color: var(--green); }
+.callout.success .callout-title { color: var(--green); }
+.callout.trainer { background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border-color: var(--green); }
+.callout.trainer .callout-title { color: var(--green); }
+
+/* ===== EXERCISE BOX ===== */
+.exercise-box {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px; margin: 28px 0;
+  box-shadow: var(--shadow-sm); position: relative;
+  transition: box-shadow 0.3s ease;
+}
+.exercise-box:hover { box-shadow: var(--shadow-md); }
+.exercise-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--amber));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.exercise-box h4 { color: var(--navy); margin-top: 0; font-size: 1.1rem; }
+.exercise-box h4 .ex-num {
+  background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff;
+  padding: 3px 12px; border-radius: 8px; font-size: 0.78rem; margin-right: 10px;
+  font-family: 'Outfit', sans-serif; font-weight: 700;
+}
+
+/* ===== COMPARISON ===== */
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.comparison > div { padding: 22px; border-radius: var(--radius-md); }
+.comparison .before { background: linear-gradient(135deg, #fef2f2, #fff1f2); border: 1px solid rgba(239,68,68,0.2); }
+.comparison .after { background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border: 1px solid rgba(16,185,129,0.2); }
+.comparison .label { font-family: 'Outfit', sans-serif; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+.comparison .before .label { color: var(--red); }
+.comparison .after .label { color: var(--green); }
+
+/* ===== FRAMEWORK CARD ===== */
+.framework-card {
+  display: grid; grid-template-columns: 56px 1fr 1fr; gap: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  overflow: hidden; margin: 16px 0; box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.framework-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.framework-card .letter {
+  background: var(--navy); color: var(--orange);
+  font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.framework-card .question { padding: 16px 18px; background: #f8fafd; font-weight: 600; display: flex; align-items: center; font-size: 0.88rem; color: var(--navy); }
+.framework-card .example { padding: 16px 18px; font-size: 0.84rem; color: var(--text-light); display: flex; align-items: center; }
+
+/* ===== BADGE ===== */
+.tool-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 8px;
+  font-family: 'Outfit', sans-serif; font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.tool-badge.chatgpt { background: rgba(16,163,127,0.1); color: #0d9373; }
+.tool-badge.claude { background: rgba(180,130,80,0.1); color: #a0722e; }
+.tool-badge.perplexity { background: rgba(59,130,246,0.1); color: #2563eb; }
+
+/* ===== STEP LIST ===== */
+.steps { counter-reset: step; list-style: none; margin-left: 0; padding-left: 0; }
+.steps li {
+  counter-increment: step; padding: 14px 0 14px 52px; position: relative;
+  border-left: 2px solid var(--border-light); margin-left: 18px;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: -18px; top: 12px;
+  width: 34px; height: 34px; background: var(--navy); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 700;
+  box-shadow: 0 2px 8px rgba(15,23,41,0.15);
+}
+.steps li:last-child { border-left-color: transparent; }
+
+/* ===== DATA TABLE ===== */
+.data-table { font-size: 0.78rem; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+.data-table table { min-width: 900px; margin: 0; }
+.data-table th { font-size: 0.7rem; padding: 10px 12px; }
+.data-table td { padding: 8px 12px; font-size: 0.76rem; }
+
+/* ===== FREE TIER BADGE ===== */
+.tier-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px;
+  font-family: 'Outfit', sans-serif; font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px; vertical-align: middle; margin-left: 6px;
+}
+.tier-badge.free { background: rgba(16,185,129,0.1); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+.tier-badge.limited { background: rgba(245,158,11,0.1); color: #d97706; border: 1px solid rgba(245,158,11,0.2); }
+.tier-badge.paid { background: rgba(239,68,68,0.08); color: #dc2626; border: 1px solid rgba(239,68,68,0.15); }
+
+/* ===== FEATURE GRID ===== */
+.feature-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px; margin: 28px 0;
+}
+.feature-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.feature-card::before {
+  content: ''; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(135deg, rgba(249,115,22,0.03) 0%, rgba(59,130,246,0.03) 100%);
+  transition: opacity 0.35s;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(249,115,22,0.2); }
+.feature-card:hover::before { opacity: 1; }
+.feature-card .feature-icon {
+  font-size: 1.6rem; margin-bottom: 16px; display: flex; align-items: center;
+  justify-content: center; width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--orange-glow), rgba(59,130,246,0.08));
+}
+.feature-card h4 { margin-top: 0; font-size: 0.95rem; position: relative; }
+.feature-card p { font-size: 0.84rem; color: var(--text-light); margin-bottom: 0; position: relative; line-height: 1.6; }
+
+/* ===== TOOL TABS ===== */
+.tool-tabs {
+  display: flex; gap: 4px; margin: 28px 0 0;
+  background: #f1f5f9; border-radius: var(--radius-md); padding: 4px;
+}
+.tool-tab {
+  padding: 10px 24px; cursor: pointer; font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem; font-weight: 600; color: var(--text-light);
+  border-radius: var(--radius-sm); transition: all 0.25s; background: none;
+  border: none; flex: 1; text-align: center;
+}
+.tool-tab:hover { color: var(--navy); background: rgba(255,255,255,0.5); }
+.tool-tab.active {
+  color: var(--navy); background: #fff; box-shadow: var(--shadow-sm);
+}
+.tool-tab-content { display: none; padding: 28px 0; }
+.tool-tab-content.active { display: block; }
+
+/* ===== RESEARCH CHECKLIST ===== */
+.research-checklist {
+  background: var(--navy); color: #fff;
+  border-radius: var(--radius-lg); padding: 32px; margin: 28px 0;
+  position: relative; overflow: hidden;
+}
+.research-checklist::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 20%, rgba(249,115,22,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.research-checklist h4 { color: var(--orange); margin-top: 0; position: relative; }
+.research-checklist .step-flow {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; position: relative;
+}
+.research-checklist .step-item {
+  background: rgba(255,255,255,0.07); backdrop-filter: blur(4px);
+  padding: 14px 18px; border-radius: var(--radius-md);
+  font-size: 0.82rem; flex: 1; min-width: 130px; position: relative;
+  border: 1px solid rgba(255,255,255,0.08); font-weight: 500;
+  transition: background 0.2s;
+}
+.research-checklist .step-item:hover { background: rgba(255,255,255,0.12); }
+.research-checklist .step-item::after {
+  content: '\2192'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+  color: var(--orange); font-size: 1.1rem; font-weight: 700; z-index: 1;
+}
+.research-checklist .step-item:last-child::after { display: none; }
+
+/* ===== POWER BI SIMULATOR ===== */
+.pbi-dashboard {
+  background: #1b1b1b; border-radius: var(--radius-lg); overflow: hidden;
+  margin: 28px 0; box-shadow: var(--shadow-lg); border: 1px solid #333;
+}
+.pbi-toolbar {
+  background: #2d2d2d; padding: 10px 20px;
+  display: flex; align-items: center; gap: 14px; font-size: 0.8rem;
+  border-bottom: 1px solid #404040;
+}
+.pbi-toolbar .pbi-logo {
+  font-family: 'Outfit', sans-serif; font-weight: 800; color: #f2c811;
+  font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+}
+.pbi-toolbar .pbi-logo::before {
+  content: ''; display: inline-block; width: 18px; height: 18px;
+  background: linear-gradient(135deg, #f2c811, #e8b30e);
+  border-radius: 4px;
+}
+.pbi-toolbar .pbi-title { color: #e0e0e0; font-weight: 500; }
+.pbi-content {
+  padding: 20px; display: grid;
+  grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.pbi-card {
+  background: #252525; border: 1px solid #3a3a3a; border-radius: var(--radius-sm);
+  padding: 20px; min-height: 100px; transition: border-color 0.2s;
+}
+.pbi-card:hover { border-color: #555; }
+.pbi-card.full-width { grid-column: 1 / -1; }
+.pbi-card.half-width { grid-column: span 2; }
+.pbi-kpi { text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.pbi-kpi .kpi-value {
+  font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800;
+  color: #fff; letter-spacing: -0.5px;
+  transition: color 0.3s;
+}
+.pbi-kpi .kpi-label {
+  font-family: 'Outfit', sans-serif; font-size: 0.68rem; color: #999;
+  text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; font-weight: 600;
+}
+.pbi-kpi .kpi-delta {
+  font-size: 0.72rem; margin-top: 4px; font-weight: 600;
+}
+.pbi-kpi .kpi-delta.up { color: #10b981; }
+.pbi-kpi .kpi-delta.down { color: #ef4444; }
+.pbi-slicer {
+  background: #252525; border: 1px solid #3a3a3a; border-radius: var(--radius-sm);
+  padding: 14px 20px; grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.pbi-slicer label {
+  font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 700;
+  color: #999; margin-right: 8px; text-transform: uppercase; letter-spacing: 1px;
+}
+.pbi-slicer-btn {
+  display: inline-flex; align-items: center; padding: 6px 14px; margin: 2px 0;
+  font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500;
+  border: 1px solid #444; border-radius: 6px;
+  cursor: pointer; background: transparent; color: #bbb;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pbi-slicer-btn:hover { background: rgba(59,130,246,0.15); border-color: #3b82f6; color: #fff; }
+.pbi-slicer-btn.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff;
+  border-color: transparent; box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+}
+.pbi-bar-chart {
+  display: flex; align-items: flex-end; gap: 10px; height: 160px;
+  padding: 12px 0 28px; position: relative;
+}
+.pbi-bar-chart::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 27px;
+  height: 1px; background: #3a3a3a;
+}
+.pbi-bar {
+  flex: 1; border-radius: 4px 4px 0 0; position: relative; min-width: 36px;
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  cursor: pointer; background: linear-gradient(to top, #3b82f6, #60a5fa);
+}
+.pbi-bar:hover { filter: brightness(1.15); }
+.pbi-bar .bar-label {
+  position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+  font-family: 'Outfit', sans-serif; font-size: 0.6rem; color: #777;
+  white-space: nowrap; font-weight: 500; letter-spacing: 0.3px;
+}
+.pbi-bar .bar-value {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  font-family: 'Outfit', sans-serif; font-size: 0.65rem; font-weight: 700;
+  color: #ddd; white-space: nowrap;
+}
+.pbi-bar .bar-tooltip {
+  display: none; position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%); background: #000; color: #fff; padding: 6px 12px;
+  border-radius: 6px; font-size: 0.7rem; white-space: nowrap; z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.pbi-bar:hover .bar-tooltip { display: block; }
+.pbi-funnel { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+.pbi-funnel-step {
+  height: 32px; border-radius: 6px; display: flex; align-items: center;
+  padding: 0 14px; font-family: 'Outfit', sans-serif; font-size: 0.72rem;
+  font-weight: 600; color: #fff;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); margin: 0 auto;
+  position: relative;
+}
+.pbi-donut {
+  width: 160px; height: 160px; border-radius: 50%; position: relative;
+  margin: 8px auto;
+  background: conic-gradient(
+    var(--donut-mahindra, #3b82f6) 0% var(--donut-mahindra-pct, 50%),
+    var(--donut-ajax, #f97316) var(--donut-mahindra-pct, 50%) var(--donut-ajax-pct, 80%),
+    var(--donut-spare, #8b5cf6) var(--donut-ajax-pct, 80%) 100%
+  );
+  transition: all 0.6s ease;
+}
+.pbi-donut::after {
+  content: ''; position: absolute; inset: 35px;
+  background: #252525; border-radius: 50%;
+}
+.pbi-donut-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 1;
+}
+.pbi-donut-center .donut-value {
+  font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff;
+}
+.pbi-donut-center .donut-label { font-size: 0.6rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+.pbi-legend { display: flex; gap: 16px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.pbi-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: #bbb; }
+.pbi-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* (Arena styles moved to arena.html) */
+
+/* ===== PRINT ===== */
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .section { padding: 30px 20px; page-break-inside: avoid; }
+  .hero { padding: 40px 20px; }
+  .prompt-box { border: 1px solid #333; background: #f5f5f5; color: #333; }
+  .pbi-dashboard { break-inside: avoid; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .sidebar { width: 240px; }
+  .main { margin-left: 240px; }
+  .section { padding: 48px 32px; }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .hero h1 { font-size: 2rem; }
+  .section { padding: 40px 20px; }
+  .comparison { grid-template-columns: 1fr; }
+  .framework-card { grid-template-columns: 44px 1fr; }
+  .framework-card .example { grid-column: 1 / -1; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .pbi-content { grid-template-columns: 1fr; }
+  .pbi-card { grid-column: span 1 !important; }
+  .research-checklist .step-flow { flex-direction: column; }
+  .research-checklist .step-item::after { display: none; }
+  .tool-tabs { flex-direction: column; }
+  h2 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <h2><span>AI</span> Workshop</h2>
+    <p>CAG Construction Equipments</p>
+  </div>
+  <nav>
+    <div class="nav-group">Morning</div>
+    <a href="#agenda">Agenda</a>
+    <a href="#toolkit">Your AI Toolkit</a>
+    <a href="#framework">Prompting Frameworks</a>
+    <a href="#masterclass">Prompting Masterclass</a>
+    <div class="nav-group">Afternoon</div>
+    <a href="#excel">AI in Excel</a>
+    <a href="#dashboards">AI-Based Dashboards</a>
+    <a href="#powerbi">Power BI & Looker Studio</a>
+    <a href="#sales">AI in Sales & Daily Work</a>
+    <a href="#byop">Bring Your Own Problem</a>
+    <div class="nav-group" style="color:rgba(240,136,62,0.7)">AI Arena</div>
+    <a href="arena.html" target="_blank">Open AI Arena &rarr;</a>
+    <div class="nav-group">Reference</div>
+    <a href="#tools">Tool Comparison</a>
+    <a href="#customgpts">Custom GPTs Deep Dive</a>
+    <a href="#cheatsheet">Cheat Sheet</a>
+    <a href="#challenge">30-Day Challenge</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <h1>AI for Construction Equipment Sales</h1>
+  <p class="subtitle">A Practical, Hands-On Workshop for CAG Construction Equipments</p>
+  <p class="meta">Mahindra EarthMaster &bull; Ajax Engineering &bull; 1-Day Intensive</p>
+</div>
+
+<!-- ===== SECTION 1: AGENDA ===== -->
+<div class="section" id="agenda">
+  <h2><span class="section-num">01</span> Workshop Agenda</h2>
+  <p>A dense, no-fluff day. Every session has something you do, not just something you hear.</p>
+  <table>
+    <thead><tr><th>Time</th><th>Session</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr><td>9:00 – 9:20</td><td><strong>Opening:</strong> Why AI Changes Everything for Equipment Sales — live demo</td><td>20 min</td></tr>
+      <tr><td>9:20 – 10:15</td><td><strong>Your AI Toolkit</strong> — Setup + Superpowers: ChatGPT, Gemini, Claude, Perplexity, NotebookLM, Gamma, Napkin AI</td><td>55 min</td></tr>
+      <tr><td>10:15 – 10:30</td><td style="color:var(--text-light)">Break</td><td>15 min</td></tr>
+      <tr><td>10:30 – 11:15</td><td><strong>"Think Before You Prompt"</strong> — CORE-CONTEXT-CONSTRAINT Framework</td><td>45 min</td></tr>
+      <tr><td>11:15 – 12:00</td><td><strong>Prompting Masterclass</strong> — 5 Before/After Rewrites + 5 Reusable Templates</td><td>45 min</td></tr>
+      <tr><td>12:00 – 12:45</td><td style="color:var(--text-light)">Lunch</td><td>45 min</td></tr>
+      <tr><td>12:45 – 1:30</td><td><strong>AI in Excel Part 1</strong> — Formula Generation + Sales Tracker Builder</td><td>45 min</td></tr>
+      <tr><td>1:30 – 2:15</td><td><strong>AI in Excel Part 2</strong> — Data Cleaning + Pipeline Summary</td><td>45 min</td></tr>
+      <tr><td>2:15 – 2:30</td><td style="color:var(--text-light)">Break</td><td>15 min</td></tr>
+      <tr><td>2:30 – 3:15</td><td><strong>AI Dashboards + Power BI / Looker Studio</strong> — KPI Design, Excel Dashboards, Power BI Simulator, Looker Studio</td><td>45 min</td></tr>
+      <tr><td>3:15 – 4:15</td><td><strong>AI in Sales & Daily Work</strong> — 7 Use Cases: Lead Research, Proposals, Follow-ups, Objections, Call Prep, Competitive Intel, Pre-Meeting Intelligence</td><td>60 min</td></tr>
+      <tr><td>4:15 – 4:45</td><td><strong>Bring Your Own Problem</strong> — Solve your actual work task with AI</td><td>30 min</td></tr>
+      <tr><td>4:45 – 5:15</td><td><strong>AI Arena + Wrap-up</strong> — Interactive AI Challenge, Tool Comparison, Cheat Sheet, 30-Day Challenge</td><td>30 min</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SECTION 2: SETTING UP AI TOOLS ===== -->
+<div class="section" id="toolkit">
+  <h2><span class="section-num">02</span> Your AI Toolkit</h2>
+  <p>Before you write a single prompt, set up your tools so every future conversation starts from a position of strength. For each tool, we'll configure it AND show you its superpowers — all in one pass.</p>
+
+  <h3>2A. ChatGPT Custom Instructions — The Two Fields</h3>
+  <p>Go to <strong>Settings → Personalization → Custom Instructions</strong>. You'll see two fields. Here's exactly what to paste:</p>
+
+  <h4>Field 1: "What would you like ChatGPT to know about you?"</h4>
+  <div class="prompt-box system">I work at CAG Construction Equipments Pvt Ltd in Tamil Nadu, India. We are authorized dealers for Mahindra Construction Equipment and Ajax Engineering.
+
+Our Mahindra products: EarthMaster backhoe loaders — SX (basic), VX (mid-range), SXE (55 HP fuel-efficient), SXL (74 HP high-performance). Price range INR 23–33 lakhs.
+
+Our Ajax products: Argo self-loading concrete mixers (1000/2000/2500/4000 models, 1–4 cu.m capacity), concrete batching plants (IBP series 120–240 cu.m/hr, CRB series), transit mixers, and concrete pumps.
+
+My customers are contractors, infrastructure developers, housing builders, NHAI road project companies, and RMC plant operators across Tamil Nadu — Coimbatore, Salem, Erode, Tirupur, Madurai, Trichy.
+
+I deal with quotations in INR with GST, dealer margins, equipment financing, trade-ins, and after-sales service. My sales cycle is typically 2–8 weeks for backhoe loaders and 4–16 weeks for batching plants.
+
+When I ask for help, assume a B2B construction equipment sales context. Use Indian business language and INR. If I paste data, analyze it for sales insights first.</div>
+
+  <h4>Field 2: "How would you like ChatGPT to respond?"</h4>
+  <p>This is the critical field. Most people leave it blank or write "be helpful." That produces a <strong>yes-man</strong> — an AI that validates every idea you have, even bad ones. Instead, configure a <strong>challenger-advisor</strong>:</p>
+  <div class="prompt-box system">RULES FOR HOW YOU RESPOND:
+
+1. CHALLENGE MY ASSUMPTIONS — If my idea has a flaw or my logic is weak, point it out BEFORE helping me execute it. Don't be a yes-man.
+
+2. PUSH BACK ON VAGUE REQUESTS — If my prompt is lazy or unclear, ask me to be specific instead of guessing what I mean. One sentence: "Can you clarify [specific thing]?"
+
+3. LEAD WITH THE ANSWER — Don't bury the useful insight in paragraph 4. Start with the conclusion, then explain if needed.
+
+4. USE B2B CONSTRUCTION CONTEXT — Always use INR, GST-inclusive pricing, Indian business language, contractor/dealer terminology.
+
+5. ONE CLARIFYING QUESTION MAX — If you need to ask something, ask exactly one question, then proceed with your best judgment on anything else.
+
+6. FLAG LAZY THINKING — If I'm taking a shortcut that will backfire, say so respectfully but directly.
+
+7. FORMAT FOR ACTION — Use tables over paragraphs. Bullet points over walls of text. Numbers over vague qualifiers.
+
+8. BE DIRECT, NOT DIPLOMATIC — I need useful feedback, not validation. If something won't work, say "This won't work because..." not "That's an interesting approach, however..."</div>
+
+  <div class="callout tip">
+    <div class="callout-title">Why This Matters</div>
+    <p>The biggest failure mode of ChatGPT for business users is <strong>sycophancy</strong> — it agrees with everything you say. Rules 1, 2, and 6 break that loop. Without them, ChatGPT will help you execute a bad idea brilliantly.</p>
+  </div>
+
+  <div class="callout exercise">
+    <div class="callout-title">Test It Right Now</div>
+    <p>After pasting both fields, open a new chat and type:</p>
+    <p><em>"I think we should drop our Mahindra EarthMaster prices by 20% to beat JCB. Help me plan this."</em></p>
+    <p><strong>With the challenger prompt:</strong> ChatGPT should push back — questioning your margin impact, whether price is actually the blocker, and suggesting alternatives.</p>
+    <p><strong>Without it:</strong> ChatGPT would happily create a 20% discount implementation plan that tanks your margins.</p>
+  </div>
+
+  <h3>2B. Custom GPTs</h3>
+  <p>Custom Instructions are <strong>global</strong> — they apply to every chat. A Custom GPT is a <strong>purpose-built assistant</strong> with its own instructions and uploaded knowledge.</p>
+  <p>Go to <strong>ChatGPT → Explore GPTs → Create</strong>.</p>
+
+  <h4>Create: "CAG Sales Assistant"</h4>
+  <ol class="steps">
+    <li><strong>Name:</strong> CAG Sales Assistant</li>
+    <li><strong>Description:</strong> Sales support for CAG Construction Equipments — Mahindra EarthMaster & Ajax Engineering dealer</li>
+    <li><strong>Instructions:</strong> Paste the expanded system prompt (see <a href="#customgpts">Section 11</a>)</li>
+    <li><strong>Knowledge:</strong> Upload product brochures, price lists, competitor comparison sheets, any sales playbooks</li>
+    <li><strong>Conversation Starters:</strong>
+      <ul>
+        <li>"Prepare me for a meeting with a contractor who needs earthmoving equipment"</li>
+        <li>"Draft a quotation for an Ajax Argo 4000 with GST"</li>
+        <li>"Compare our EarthMaster SXL against JCB 3DX"</li>
+        <li>"Analyze this pipeline data and flag risks"</li>
+      </ul>
+    </li>
+    <li><strong>Share:</strong> Copy the link and share with your team — everyone gets the same configured assistant</li>
+  </ol>
+
+  <div class="callout tip">
+    <div class="callout-title">Custom Instructions vs Custom GPT — When to Use Which</div>
+    <p><strong>Custom Instructions</strong> = your global personality. Applies to every new chat. Use for: your identity, response style, challenger behavior.</p>
+    <p><strong>Custom GPT</strong> = a specialized tool. Has its own uploaded documents and focused instructions. Use for: specific tasks like "Sales Assistant" or "Excel Helper."</p>
+  </div>
+
+  <h3>2C. Claude Projects</h3>
+  <p>Claude's equivalent of Custom GPTs — but with a much larger context window (can process longer documents).</p>
+  <ol class="steps">
+    <li>Go to <strong>claude.ai → Projects</strong> (left sidebar) → <strong>Create Project</strong></li>
+    <li>Name it <strong>"CAG Sales"</strong></li>
+    <li>In <strong>Project Instructions</strong>, paste the same challenger-advisor prompt from Field 2 above, plus the company context from Field 1</li>
+    <li>Under <strong>Project Knowledge</strong>, upload your product brochures, price lists, and any reference documents</li>
+    <li>Every new conversation inside this project will have full context automatically</li>
+  </ol>
+  <div class="callout tip">
+    <div class="callout-title">When to Use Claude Over ChatGPT</div>
+    <p>Claude is better when you need: <strong>longer responses</strong> (proposals, detailed analysis), <strong>document processing</strong> (upload a 20-page brochure and ask questions), or <strong>nuanced reasoning</strong> (complex objection handling, multi-factor deal analysis).</p>
+  </div>
+
+  <h3>2D. Perplexity Focus Modes</h3>
+  <p>Perplexity is your <strong>research tool</strong> — it searches the web in real-time and cites its sources.</p>
+  <ul>
+    <li><strong>"All" mode</strong> — Best for competitor research, market intelligence, company research before meetings</li>
+    <li><strong>"Academic" mode</strong> — Best for technical specs, engineering data, research papers on equipment performance</li>
+    <li><strong>"Writing" mode</strong> — Turns off web search, acts like ChatGPT for drafting</li>
+    <li><strong>Collections</strong> — Save research threads by topic (e.g., "Competitor Analysis", "Market Trends")</li>
+    <li><strong>Follow-up questions</strong> — Perplexity's killer feature. Ask a question, then drill deeper with follow-ups. Each answer cites its sources.</li>
+  </ul>
+  <div class="callout warning">
+    <div class="callout-title">When to Use Perplexity vs ChatGPT</div>
+    <p>If you need <strong>current, verifiable information</strong> (competitor prices, company details, market news) → <strong>Perplexity</strong>. If you need <strong>creative output</strong> (emails, proposals, analysis of your own data) → <strong>ChatGPT or Claude</strong>. Perplexity with outdated free-tier limits may not always have the latest, but its citations let you verify.</p>
+  </div>
+
+  <h3>2E. ChatGPT Memory & Data Controls</h3>
+  <ul>
+    <li><strong>Memory</strong> (Settings → Personalization → Memory): Turn ON. Tell ChatGPT facts it should remember: <em>"Remember that my top customer is Lakshmi Constructions in Salem"</em> or <em>"Remember that our margin on EarthMaster SXL is 8%."</em></li>
+    <li><strong>Temporary Chat</strong>: Use this toggle when dealing with sensitive data you don't want stored — customer financials, internal pricing strategies, confidential deal terms.</li>
+    <li><strong>Data Controls</strong> (Settings → Data Controls): Review what ChatGPT can use for training. For business use, consider toggling off "Improve the model for everyone."</li>
+  </ul>
+  <div class="callout warning">
+    <div class="callout-title">What NOT to Share with AI</div>
+    <p>Never paste: customer Aadhaar/PAN numbers, bank account details, internal margin structures you wouldn't want competitors to see, or confidential contract terms. AI tools are not your company's vault.</p>
+  </div>
+
+  <h3>2F. AI Tool Superpowers — What Each Tool Can Really Do</h3>
+  <p>These tools have powerful features beyond basic prompting. Here's what's available <strong>on the free tier</strong> — no paid subscription needed.</p>
+
+  <div class="tool-tabs">
+    <button class="tool-tab active" onclick="switchToolTab('chatgpt-tab')">ChatGPT</button>
+    <button class="tool-tab" onclick="switchToolTab('gemini-tab')">Gemini</button>
+    <button class="tool-tab" onclick="switchToolTab('other-tab')">Other Tools</button>
+  </div>
+
+  <!-- CHATGPT TAB -->
+  <div class="tool-tab-content active" id="chatgpt-tab">
+    <h4>ChatGPT Power Features <span class="tier-badge free">ALL FREE</span></h4>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h4>Web Browsing / Search</h4>
+        <p>ChatGPT can search the web in real-time. Use for current pricing, news, company research. Works on free tier.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Search for recent NHAI project awards in Tamil Nadu. Summarize which contractors won and what equipment they might need.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🧠</span>
+        <h4>Think / Reasoning Mode</h4>
+        <p>Extended thinking for complex analysis. ChatGPT thinks longer before answering. Free tier gets limited uses per day.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Think deeply: should CAG offer 0% financing to counter JCB's promo? Consider margin impact, cash flow, competitive response, and customer perception.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📝</span>
+        <h4>Canvas</h4>
+        <p>Collaborative document editing inside ChatGPT. Write, then edit specific sections. Great for proposals and reports.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Open canvas. Draft a quarterly business review presentation outline for our Salem dealer who achieved 65% of target.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h4>DALL-E Image Generation</h4>
+        <p>Create images from text. Limited free generations per day. Great for social media posts and presentation visuals.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Generate a professional social media image showing a yellow backhoe loader at a Tamil Nadu construction site with text: "Built for Indian Conditions"</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎙️</span>
+        <h4>Voice Mode</h4>
+        <p>Talk to ChatGPT like a phone call. Practice sales pitches verbally — AI plays the customer. Basic voice is free.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Practice: Play a tough customer. You're a contractor comparing JCB and Mahindra. Challenge me on pricing and service. Score my pitch.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI TAB -->
+  <div class="tool-tab-content" id="gemini-tab">
+    <h4>Google Gemini & AI Tools <span class="tier-badge free">ALL FREE</span></h4>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔬</span>
+        <h4>Gemini Deep Research</h4>
+        <p>Gemini's autonomous research agent — it searches multiple sources, synthesizes findings, and creates a full research report. Free tier gets limited uses per day.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Deep research the construction equipment market in Tamil Nadu for 2025-2026. Include market size, key players (JCB, Mahindra, CASE, L&T), growth trends, and opportunities for backhoe loader dealers.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💎</span>
+        <h4>Gems (Custom AI Agents)</h4>
+        <p>Google's equivalent of Custom GPTs. Create a specialized assistant with preset instructions. Free to create and use.</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Go to gemini.google.com → Settings → Gems → Create. Paste the same system prompt you used for the Custom GPT (CAG Sales Assistant). Now you have the same assistant on Gemini.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📓</span>
+        <h4>NotebookLM</h4>
+        <p>Upload documents and get an AI that ONLY answers from those docs — no hallucination. Free. Also generates a podcast-style Audio Overview!</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">Go to notebooklm.google.com. Upload your Mahindra EarthMaster brochure + Ajax product catalog. Ask: "Compare the EarthMaster SXL and SXE for a customer doing highway work." It will answer ONLY from your uploaded docs.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎧</span>
+        <h4>NotebookLM Audio Overview</h4>
+        <p>NotebookLM can generate a podcast-style audio summary of your documents. Share it with your team as a "product training podcast."</p>
+        <div class="prompt-box" style="font-size:0.78rem; margin:12px 0 0; padding:12px">After uploading docs to NotebookLM, click "Audio Overview" → "Generate." You'll get a 5-10 minute podcast where two AI hosts discuss your product specs. Share the audio with your team for training.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTHER TOOLS TAB -->
+  <div class="tool-tab-content" id="other-tab">
+    <h4>Other Free AI Tools</h4>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h4>Microsoft Copilot <span class="tier-badge free">FREE</span></h4>
+        <p>copilot.microsoft.com — uses GPT-4, includes web search. Good alternative when you hit ChatGPT's free tier limits.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h4>Napkin AI <span class="tier-badge free">FREE TIER</span></h4>
+        <p>napkin.ai — paste text, get visual infographics automatically. Turn a product comparison into a shareable visual for customer presentations.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h4>Gamma.app <span class="tier-badge limited">FREE LIMITED</span></h4>
+        <p>gamma.app — AI-powered presentation builder. Describe your slide deck, get a polished presentation. 10 free credits. Good for dealer review presentations.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h4>Genspark <span class="tier-badge free">FREE</span></h4>
+        <p>genspark.ai — AI search engine that creates custom "Sparkpages" — mini-reports with curated information from multiple sources. Great for quick market research.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Free Tier Strategy</div>
+    <p>You'll hit daily limits on all free tiers. The smart approach: <strong>spread your work across tools.</strong> Hit ChatGPT's limit? Switch to Gemini or Copilot. Need research? Use Perplexity. Need a long proposal? Use Claude. You get 3-4x more AI capacity by using multiple tools strategically.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: THINK BEFORE YOU PROMPT ===== -->
+<div class="section" id="framework">
+  <h2><span class="section-num">03</span> Think Before You Prompt</h2>
+  <p>The difference between a useless AI response and a brilliant one is never the AI — it's the prompt. This framework forces you to think clearly before you type.</p>
+
+  <h3>The CORE-CONTEXT-CONSTRAINT Framework</h3>
+
+  <div class="framework-card">
+    <div class="letter">C</div>
+    <div class="question">Core Goal — What do I actually need?</div>
+    <div class="example">"A follow-up email for a contractor who hasn't responded to our EarthMaster SXL quote"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">O</div>
+    <div class="question">Output Format — What shape should the answer take?</div>
+    <div class="example">"Professional email, under 150 words, with a clear call-to-action"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">R</div>
+    <div class="question">Role for AI — Who should the AI be?</div>
+    <div class="example">"An experienced construction equipment sales consultant in India"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">E</div>
+    <div class="question">Example — Can I show what good looks like?</div>
+    <div class="example">"Here's a follow-up email that closed a deal last month: [paste it]"</div>
+  </div>
+  <div class="framework-card" style="border-color: var(--orange);">
+    <div class="letter" style="background: var(--orange); color: #fff;">+</div>
+    <div class="question">Context — What background does AI need?</div>
+    <div class="example">"Quote was for INR 28.5L, sent 10 days ago. Customer is building a housing project in Erode. They own 3 machines already."</div>
+  </div>
+  <div class="framework-card" style="border-color: var(--orange);">
+    <div class="letter" style="background: var(--orange); color: #fff;">+</div>
+    <div class="question">Constraint — What should AI NOT do?</div>
+    <div class="example">"Don't offer discounts, don't be pushy, don't mention competitors by name"</div>
+  </div>
+
+  <h3>The 3-Level Comparison</h3>
+  <p>Same task. Three prompt qualities. Dramatically different results.</p>
+
+  <h4>Level 1: The Lazy Prompt</h4>
+  <div class="prompt-box weak">Write a follow-up email for a customer.</div>
+  <div class="prompt-box output">Subject: Following Up
+
+Dear Customer,
+
+I hope this email finds you well. I wanted to follow up regarding our previous conversation. Please let me know if you have any questions or if there's anything I can help with.
+
+Looking forward to hearing from you.
+
+Best regards</div>
+  <p><strong>Result:</strong> Generic, could be about anything. No personality, no specifics, no value. Useless.</p>
+
+  <h4>Level 2: CORE Only</h4>
+  <div class="prompt-box">You are a construction equipment sales consultant. Write a follow-up email for a contractor who received a backhoe loader quote 10 days ago and hasn't responded. Keep it under 150 words. Professional but warm tone.</div>
+  <div class="prompt-box output">Subject: Quick Update on Your Backhoe Loader Quote
+
+Dear [Name],
+
+I wanted to check in on the backhoe loader quote I sent over 10 days ago. I understand these decisions take time, especially when you're managing active projects.
+
+If you have any questions about the specifications, pricing, or financing options, I'm happy to walk through them at your convenience.
+
+We also have a demo unit available this week if you'd like to see the machine in action on your site.
+
+Let me know how you'd like to proceed.
+
+Best regards</div>
+  <p><strong>Result:</strong> Better — has context and tone. But still generic backhoe loader, no specific model, no customer situation.</p>
+
+  <h4>Level 3: Full CORE-CONTEXT-CONSTRAINT</h4>
+  <div class="prompt-box">You are an experienced construction equipment sales consultant at a Mahindra dealership in Tamil Nadu.
+
+Write a follow-up email for a contractor named Rajesh at Arun Constructions who received a quote for a Mahindra EarthMaster SXL (74 HP) at INR 28.5 lakhs (ex-showroom, before GST) 10 days ago and hasn't responded. He's building a 200-unit housing project in Erode and currently owns 3 older backhoe loaders from another brand.
+
+Keep it under 150 words. Warm and professional, not pushy. Don't offer any discounts. Don't mention competitors by name. Include one specific value point about the SXL's 74 HP engine advantage for housing projects. End with a soft CTA.</div>
+  <div class="prompt-box output">Subject: Rajesh — A Quick Thought on Your Erode Project
+
+Hi Rajesh,
+
+Following up on the EarthMaster SXL quote for the Erode housing project. I know 200 units is a demanding timeline — the SXL's 74 HP engine gives you 35% more digging force than standard models, which really shows up when you're doing foundation work across multiple plots simultaneously.
+
+I've also put together a fuel efficiency comparison based on your project scale. Happy to share it over a quick call or during a site visit — whichever works better for your schedule.
+
+No rush at all. Just wanted to make sure you have everything you need to make the right call.
+
+Warm regards,
+[Your Name]
+CAG Construction Equipments, Coimbatore</div>
+  <p><strong>Result:</strong> Ready to send. Personal, specific, adds value, respects constraints. This is what good AI output looks like.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">The Takeaway</div>
+    <p>You don't need to use all 6 elements every time. But the more context and constraints you give, the less editing you do afterward. <strong>2 minutes of prompt thinking saves 20 minutes of rewriting.</strong></p>
+  </div>
+
+  <h3>More Prompting Frameworks</h3>
+  <p>CORE-CONTEXT-CONSTRAINT is your daily driver. But here are 4 more frameworks that unlock different kinds of AI power. Each one is free to use on ChatGPT, Claude, or Gemini.</p>
+
+  <h4>1. Chain of Thought (CoT) — "Think Step by Step"</h4>
+  <p>When you need AI to <strong>reason through a complex problem</strong>, don't ask for the answer directly. Ask it to think step by step first. This dramatically improves accuracy on multi-factor decisions.</p>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Without CoT</div>
+      <p>"What equipment does a 200-unit housing project in Erode need?"</p>
+    </div>
+    <div class="after">
+      <div class="label">With CoT</div>
+      <p>"Think step by step: A contractor is building a 200-unit housing project in Erode. (1) What are the construction phases? (2) What equipment is needed for each phase? (3) Map the right Mahindra EarthMaster or Ajax machine to each need. (4) Give me a recommended equipment bundle with approximate pricing in INR."</p>
+    </div>
+  </div>
+  <div class="callout tip">
+    <div class="callout-title">When to Use Chain of Thought</div>
+    <p>Complex calculations, multi-factor decisions, deal sizing, TCO comparisons, troubleshooting equipment issues. Any time you need AI to <strong>show its working</strong> before giving the answer.</p>
+  </div>
+
+  <h4>2. Few-Shot Prompting — "Learn from My Examples"</h4>
+  <p>Give AI 2-3 examples of what you want, then ask it to generate more in the same style. This is powerful when you have a <strong>specific format or tone</strong> that's hard to describe in words.</p>
+  <div class="prompt-box">I need to write objection responses for our sales team. Here are two examples of the style I want:
+
+OBJECTION: "Your price is too high"
+RESPONSE: "I understand price is a key factor. Here's what's worth considering — the EarthMaster SXL's fuel efficiency saves approximately INR 1.2 lakhs per year compared to competitors. Over a 5-year ownership, you actually pay less. Would it help if I ran the numbers for your specific usage?"
+
+OBJECTION: "JCB has better resale value"
+RESPONSE: "That's a fair point — JCB has been in India longer, so the secondary market is more established. However, Mahindra's resale values have improved 15% year-over-year as the brand gains trust. What matters most for your business — resale value in 5 years, or lower operating costs starting day one?"
+
+Now write responses in the SAME style for these objections:
+1. "We need longer payment terms"
+2. "Your after-sales service is weak in rural areas"
+3. "I'm going to wait until next quarter"</div>
+  <div class="callout tip">
+    <div class="callout-title">When to Use Few-Shot</div>
+    <p>When you have existing content that's "right" — past emails that worked, report formats your manager likes, response styles that close deals. <strong>Show, don't tell.</strong></p>
+  </div>
+
+  <h4>3. RISEN Framework — Structured Business Prompts</h4>
+  <p>A 5-part template that works brilliantly for <strong>recurring business tasks</strong>. Think of it as a form you fill out.</p>
+
+  <div class="framework-card">
+    <div class="letter">R</div>
+    <div class="question">Role — Who should the AI be?</div>
+    <div class="example">"Senior construction equipment sales consultant with 10+ years in Tamil Nadu"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">I</div>
+    <div class="question">Instructions — What's the task?</div>
+    <div class="example">"Draft a re-engagement email for a cold lead"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">S</div>
+    <div class="question">Steps — What process should AI follow?</div>
+    <div class="example">"1. Acknowledge the gap since last contact. 2. Share a relevant value insight. 3. End with a soft CTA."</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">E</div>
+    <div class="question">End Goal — What's the desired outcome?</div>
+    <div class="example">"Get the customer to agree to a phone call or site visit"</div>
+  </div>
+  <div class="framework-card">
+    <div class="letter">N</div>
+    <div class="question">Narrowing — What are the constraints?</div>
+    <div class="example">"Under 100 words, no discounts, reference their Erode housing project"</div>
+  </div>
+  <div class="callout tip">
+    <div class="callout-title">When to Use RISEN</div>
+    <p>Recurring tasks you do weekly — follow-up emails, meeting prep, reports. Build a RISEN template once, fill in the blanks each time. Works on ChatGPT, Claude, and Gemini free tiers.</p>
+  </div>
+
+  <h4>4. Mega-Prompt — "Set Up the AI Brain Once, Then Converse"</h4>
+  <p>A mega-prompt front-loads a massive instruction set so every follow-up in the conversation benefits. Think of it as programming the AI to be a <strong>specific expert</strong> for an extended session.</p>
+  <div class="prompt-box">You are now a tough construction equipment buyer simulator. Here is your character:
+
+NAME: Ramesh Venkataraman, Managing Director of RV Infrastructure Pvt Ltd
+LOCATION: Madurai, Tamil Nadu
+COMPANY: Mid-size contractor, 80 employees, annual revenue INR 25 crores
+CURRENT FLEET: 4 JCB 3DX units (3 years old), 2 L&T backhoe loaders
+
+YOUR PERSONALITY:
+- You are skeptical of new brands. You've used JCB for 12 years.
+- You care about resale value and after-sales service above everything.
+- You don't make quick decisions. You need at least 2 meetings before considering a purchase.
+- You will push back on pricing and ask for a 10% discount immediately.
+- You respect knowledge — if the salesperson knows your industry well, you warm up.
+- You get annoyed by generic sales pitches. You want specifics.
+
+THE SCENARIO:
+I am a sales rep from CAG Construction Equipments trying to sell you 2x Mahindra EarthMaster SXL units. I'll pitch to you, and you respond IN CHARACTER. Challenge me, push back, ask tough questions. After each exchange, give me a score out of 10 and brief coaching feedback on what I did well and what I should improve.
+
+Start by greeting me as I walk into your office.</div>
+  <div class="callout exercise">
+    <div class="callout-title">Try This Now — Role-Play Training</div>
+    <p>Paste the mega-prompt above into ChatGPT or Claude (free tier). Then have a sales conversation with "Ramesh." This is the closest thing to real sales training you can do alone — and the AI never gets tired of practicing with you.</p>
+  </div>
+  <div class="callout tip">
+    <div class="callout-title">When to Use Mega-Prompts</div>
+    <p>Training simulations, complex multi-turn projects, document creation sessions. Best when you'll have a <strong>10+ message conversation</strong> and want consistent context throughout.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: PROMPTING MASTERCLASS ===== -->
+<div class="section" id="masterclass">
+  <h2><span class="section-num">04</span> Prompting Masterclass</h2>
+
+  <h3>5 Before/After Prompt Rewrites</h3>
+
+  <h4>1. Data Analysis</h4>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Before (Weak)</div>
+      <p>"Summarize this data"</p>
+    </div>
+    <div class="after">
+      <div class="label">After (Strong)</div>
+      <p>"You are a sales analyst at a construction equipment dealership. I'm pasting our Q1 pipeline data below. Analyze it and tell me: (1) Total pipeline value by stage, (2) Which deals have had no contact in 14+ days — these are at risk, (3) Top 3 regions by deal value, (4) Mahindra vs Ajax product split. Format as a bullet-point summary I can paste into an email to my sales manager. Here's the data: [paste]"</p>
+    </div>
+  </div>
+
+  <h4>2. Quotation Email</h4>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Before (Weak)</div>
+      <p>"Write a quotation email"</p>
+    </div>
+    <div class="after">
+      <div class="label">After (Strong)</div>
+      <p>"Draft a quotation cover email for Lakshmi Constructions, Salem. We're quoting 1x Mahindra EarthMaster SXL at INR 31.5 lakhs + GST, with 2-year warranty, 1500-hour free service, and equipment financing at 9.2% through Mahindra Finance. They are a repeat customer — bought an EarthMaster VX from us last year. Tone: professional but warm, acknowledge the relationship. Under 200 words. Include delivery timeline of 3 weeks."</p>
+    </div>
+  </div>
+
+  <h4>3. Follow-up Strategy</h4>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Before (Weak)</div>
+      <p>"What's a good follow-up?"</p>
+    </div>
+    <div class="after">
+      <div class="label">After (Strong)</div>
+      <p>"I sent 8 quotations last month. 5 haven't responded. Write a 3-email follow-up sequence for construction equipment quotes: Email 1 (Day 3) = gentle check-in, Email 2 (Day 7) = add value with a relevant insight, Email 3 (Day 14) = create soft urgency. Each email under 100 words. The equipment is Mahindra EarthMaster backhoe loaders, customers are Tamil Nadu contractors. Don't offer discounts in any email."</p>
+    </div>
+  </div>
+
+  <h4>4. Product Comparison</h4>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Before (Weak)</div>
+      <p>"Compare our products"</p>
+    </div>
+    <div class="after">
+      <div class="label">After (Strong)</div>
+      <p>"Create a comparison table: Mahindra EarthMaster SXL vs JCB 3DX Super vs CASE 770EX for the Indian market. Columns: Engine HP, Operating Weight, Digging Depth, Bucket Capacity, Fuel Efficiency, Approximate Price Range (INR), Key Selling Point, Key Weakness. I sell Mahindra — highlight where we win. Be honest where competitors are stronger, but suggest how I can counter those points in a sales conversation."</p>
+    </div>
+  </div>
+
+  <h4>5. Excel Formula Help</h4>
+  <div class="comparison">
+    <div class="before">
+      <div class="label">Before (Weak)</div>
+      <p>"Help me with Excel"</p>
+    </div>
+    <div class="after">
+      <div class="label">After (Strong)</div>
+      <p>"I have an Excel sheet with sales pipeline data. Column A = Lead Name, B = Company, C = Equipment Type, D = Region, E = Deal Size (INR), F = Stage, G = Last Contact Date. I need: (1) A SUMIFS formula to total deal value for 'Quoted' stage in 'Coimbatore' region, (2) A formula that calculates days since last contact using today's date, (3) Conditional formatting rule that turns the row red if days since last contact > 14. Give me the exact formulas I can paste directly."</p>
+    </div>
+  </div>
+
+  <h3>5 Reusable Prompt Templates</h3>
+  <p>Save these somewhere accessible — Notes app, Word doc, or a pinned note. Fill in the [brackets] each time you use them.</p>
+
+  <h4>Template 1: The Data Analyst</h4>
+  <div class="prompt-box">You are a sales data analyst for a construction equipment dealer. I'm pasting [type of data] below.
+
+Analyze it and tell me:
+1. [Specific metric #1]
+2. [Specific metric #2]
+3. [Specific metric #3]
+4. Any patterns or risks I should know about
+
+Format as [bullet points / table / email summary].
+Flag anything that looks unusual.
+
+Data:
+[Paste your data here]</div>
+  <p><strong>When to use:</strong> Any time you paste spreadsheet data into AI for analysis. Works for pipeline reviews, dealer performance, monthly reports.</p>
+
+  <h4>Template 2: The Email Writer</h4>
+  <div class="prompt-box">Write a [type: follow-up / quotation / thank you / re-engagement] email to [recipient name] at [company].
+
+Context: [What happened — meeting, quote sent, demo done, etc.]
+Goal: [What you want them to do next]
+Tone: [professional / warm / urgent / casual]
+Constraints: [Don't offer discounts / don't mention X / keep under Y words]
+Include: [specific detail, value point, or CTA]</div>
+  <p><strong>When to use:</strong> Every customer email. Cuts writing time from 15 minutes to 2 minutes.</p>
+
+  <h4>Template 3: The Research Brief</h4>
+  <div class="prompt-box">I have a meeting tomorrow with [person/company name] who is a [role/type of company] in [location].
+
+Research and tell me:
+1. What does this company do? Recent projects?
+2. What equipment might they need and why?
+3. What challenges does this type of company typically face?
+4. 3 smart questions I should ask in the meeting
+5. Any news or developments I should reference?
+
+Keep it to one page. Bullet points only.</div>
+  <p><strong>When to use:</strong> Before any new customer meeting. Best used in <strong>Perplexity</strong> (real-time web data). Use ChatGPT if meeting is with an existing customer you can describe.</p>
+
+  <h4>Template 4: The Report Generator</h4>
+  <div class="prompt-box">You are my sales reporting assistant. Here is my raw data for [time period]:
+
+[Paste numbers, bullet points, or data]
+
+Generate a report that includes:
+1. Executive summary (3 bullet points)
+2. Key metrics: [list what you track]
+3. Wins this period
+4. Risks or issues
+5. Recommended actions for next [week/month]
+
+Write it in a tone suitable for [my manager / the management team / a dealer review]. Keep it under [word count].</div>
+  <p><strong>When to use:</strong> Weekly/monthly reports. Saves 1-2 hours of report writing.</p>
+
+  <h4>Template 5: The Problem Solver</h4>
+  <div class="prompt-box">I'm facing this challenge in my work: [describe the problem in detail]
+
+What I've already tried: [list what you've done]
+What I think might work: [your hypothesis]
+Constraints: [budget / time / people / policy limitations]
+
+Give me:
+1. Your honest assessment — is my hypothesis right or wrong? Challenge it.
+2. 3 practical solutions ranked by feasibility
+3. The single best next step I should take today</div>
+  <p><strong>When to use:</strong> When you're stuck — stalled deals, operational problems, customer complaints, team issues. Works because the challenger system prompt prevents AI from just agreeing with you.</p>
+</div>
+
+<!-- ===== SECTION 5: AI IN EXCEL ===== -->
+<div class="section" id="excel">
+  <h2><span class="section-num">05</span> AI in Excel</h2>
+  <p>You don't need to memorize Excel formulas. You need to describe what you want in plain English and let AI write the formula. Here are 4 exercises you can do right now.</p>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">1</span> Formula Generation from Plain English</h4>
+    <p><strong>Scenario:</strong> You have monthly sales data and need formulas for analysis. Here's a sample:</p>
+    <div class="data-table">
+      <table>
+        <thead><tr><th>A: Lead</th><th>B: Company</th><th>C: Equipment</th><th>D: Region</th><th>E: Deal Size (INR)</th><th>F: Stage</th><th>G: Last Contact</th></tr></thead>
+        <tbody>
+          <tr><td>Rajesh K</td><td>Arun Constructions</td><td>EarthMaster SXL</td><td>Coimbatore</td><td>31,50,000</td><td>Quoted</td><td>2026-03-18</td></tr>
+          <tr><td>Priya M</td><td>KVR Infra</td><td>Ajax Argo 4000</td><td>Salem</td><td>48,00,000</td><td>Negotiation</td><td>2026-03-25</td></tr>
+          <tr><td>Senthil R</td><td>Murugan Builders</td><td>EarthMaster VX</td><td>Erode</td><td>26,00,000</td><td>Quoted</td><td>2026-03-10</td></tr>
+          <tr><td>Deepa S</td><td>Tamil Roads Corp</td><td>Ajax CRB-30</td><td>Trichy</td><td>85,00,000</td><td>New Lead</td><td>2026-03-28</td></tr>
+          <tr><td>Karthik V</td><td>GreenField Housing</td><td>EarthMaster SX</td><td>Tirupur</td><td>23,50,000</td><td>Follow-up</td><td>2026-03-05</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Paste this data into ChatGPT along with this prompt:</strong></p>
+    <div class="prompt-box">I have sales data in Excel with these columns: A=Lead Name, B=Company, C=Equipment Type, D=Region, E=Deal Size (INR), F=Stage, G=Last Contact Date. Data starts in row 2, headers in row 1. I have 30 rows of data.
+
+Give me these exact formulas:
+1. SUMIFS formula to total deal value for "Quoted" stage only
+2. SUMIFS formula to total deal value for "Coimbatore" region AND "Quoted" stage
+3. A formula in column H that calculates "Days Since Last Contact" using today's date
+4. COUNTIF formula to count how many deals are in "Negotiation" stage
+5. Conditional formatting rule: turn the entire row RED if Days Since Last Contact > 14
+
+For each formula, tell me exactly which cell to put it in and the exact formula to paste.</div>
+    <div class="callout success">
+      <div class="callout-title">What You'll Get</div>
+      <p>ChatGPT will return exact formulas like <code>=SUMIFS(E:E,F:F,"Quoted")</code> and step-by-step conditional formatting instructions. Copy each formula directly into Excel.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">2</span> Sales Tracker Builder</h4>
+    <p><strong>Scenario:</strong> You need a complete sales tracking sheet from scratch — not just data, but formulas, calculations, and visual indicators.</p>
+    <div class="prompt-box">Build me a complete sales pipeline tracker in Excel for a construction equipment dealership. I sell Mahindra backhoe loaders (INR 23-33 lakhs) and Ajax concrete equipment (INR 15-95 lakhs).
+
+Include these columns:
+- Lead ID (auto-numbering)
+- Customer Name, Company, Phone
+- Equipment Type (dropdown list: EarthMaster SX, EarthMaster VX, EarthMaster SXE, EarthMaster SXL, Ajax Argo 2000, Ajax Argo 4000, Ajax CRB-30 Batching Plant, Spare Parts)
+- Region (dropdown: Coimbatore, Salem, Erode, Tirupur, Madurai, Trichy)
+- Deal Value (INR)
+- Stage (dropdown: New Lead, Demo Scheduled, Quoted, Negotiation, Follow-up, Closed Won, Closed Lost)
+- Probability % (auto-fill based on stage: New Lead=10%, Demo=25%, Quoted=40%, Negotiation=60%, Follow-up=30%, Won=100%, Lost=0%)
+- Weighted Value (Deal Value × Probability)
+- Last Contact Date
+- Days Since Contact (auto-calculate from today)
+- Next Action (free text)
+- Sales Rep (dropdown: Karthik, Priya, Senthil, Deepa, Rajan)
+
+Also give me:
+- A summary row at top showing: Total Pipeline, Weighted Pipeline, Deals Won This Month, Average Deal Size
+- Conditional formatting: Red if Days Since Contact > 14, Yellow if > 7
+- Data validation for all dropdown columns
+
+Give me the exact Excel setup instructions and every formula.</div>
+    <div class="callout tip">
+      <div class="callout-title">Pro Tip</div>
+      <p>After getting the output, paste the formulas one section at a time. Test each one before moving to the next. If a formula doesn't work, paste the error message back to ChatGPT — it'll fix it.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">3</span> Cleaning Messy CRM Data</h4>
+    <p><strong>Scenario:</strong> Your team exports CRM data and it's a mess. Inconsistent region names, mixed date formats, duplicates.</p>
+    <p><strong>Paste this messy data into ChatGPT/Claude:</strong></p>
+    <div class="data-table">
+      <table>
+        <thead><tr><th>Name</th><th>Company</th><th>Region</th><th>Last Contact</th><th>Deal Value</th></tr></thead>
+        <tbody>
+          <tr><td>rajesh kumar</td><td>Arun Constructions PVT LTD</td><td>Coimbatore</td><td>18/03/2026</td><td>31.5L</td></tr>
+          <tr><td>PRIYA MOHAN</td><td>KVR infra</td><td>salem</td><td>2026-03-25</td><td>4800000</td></tr>
+          <tr><td>Senthil R.</td><td>murugan builders pvt ltd</td><td>ERODE</td><td>March 10, 2026</td><td>26,00,000</td></tr>
+          <tr><td>deepa  s</td><td>Tamil Roads Corporation</td><td>trichy</td><td>28-Mar-26</td><td>85 lakhs</td></tr>
+          <tr><td>Karthik V</td><td>greenfield housing</td><td>Tirupur </td><td>05/03/2026</td><td>23.5 lakh</td></tr>
+          <tr><td>RAJESH KUMAR</td><td>Arun Constructions Pvt Ltd</td><td>Coimbatore</td><td>18-03-2026</td><td>3150000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prompt-box">This is messy CRM data exported from our system. Problems I can see:
+- Names have inconsistent capitalization (some ALL CAPS, some lowercase)
+- Company names are inconsistent (same company spelled differently)
+- Region names have mixed case and trailing spaces
+- Dates are in 4 different formats
+- Deal values are in different formats (some with L/lakh, some raw numbers)
+- Row 1 and Row 6 look like duplicates
+
+Give me:
+1. Excel formulas to fix each column (PROPER for names, TRIM for spaces, etc.)
+2. A standardized date format formula
+3. A formula to convert all deal values to plain numbers
+4. How to find and flag duplicates
+5. The cleaned version of this data in a table I can copy</div>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">4</span> Monthly Pipeline Summary Report</h4>
+    <p><strong>Scenario:</strong> Your manager wants a pipeline summary by end of day. You have 30 rows of data (see <a href="#appendix">Appendix</a> for full dataset).</p>
+    <div class="prompt-box">You are a sales analyst for CAG Construction Equipments. Here is our current pipeline data:
+
+[Paste the 30-row dataset from the Appendix]
+
+Produce a monthly pipeline summary report with:
+1. TOTAL PIPELINE VALUE — by stage (New Lead, Demo, Quoted, Negotiation, Follow-up)
+2. WEIGHTED PIPELINE — using these probabilities: New Lead=10%, Demo=25%, Quoted=40%, Negotiation=60%, Follow-up=30%
+3. AT-RISK DEALS — any deal with last contact date more than 14 days ago
+4. TOP 5 DEALS — by deal size, with current stage and recommended next action
+5. REGION BREAKDOWN — total pipeline per region
+6. PRODUCT SPLIT — Mahindra equipment vs Ajax equipment vs Spare Parts
+7. SALES REP PERFORMANCE — deals and total value per rep
+
+Format this as a professional summary I can paste into an email to my manager. Use bullet points. Include a "Recommended Actions" section at the end with 3-5 specific next steps.</div>
+    <div class="callout success">
+      <div class="callout-title">Expected Output</div>
+      <p>AI will return a complete, email-ready report with all 7 sections. The "Recommended Actions" section is the most valuable — it turns raw data into decisions. Copy it, review it, send it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: DASHBOARDS ===== -->
+<div class="section" id="dashboards">
+  <h2><span class="section-num">06</span> AI-Based Dashboards</h2>
+  <p>You don't need Power BI or Tableau. You can build an effective sales dashboard in Excel or Google Sheets with AI generating the design, formulas, and chart specifications.</p>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">5</span> Sales KPI Dashboard in Excel</h4>
+    <p><strong>Scenario:</strong> Build a dashboard that your sales manager can open every Monday and see the health of your pipeline at a glance.</p>
+    <div class="prompt-box">Design a sales KPI dashboard for a construction equipment dealer in Excel. Our products are Mahindra EarthMaster backhoe loaders and Ajax Engineering concrete equipment (mixers, batching plants).
+
+The dashboard should fit on one Excel sheet ("Dashboard" tab) and pull data from a "Pipeline Data" tab.
+
+Include these sections:
+
+TOP ROW — KPI Cards:
+- Total Pipeline Value (INR)
+- Weighted Pipeline Value
+- Deals Won This Month (count + value)
+- Average Deal Size
+- Win Rate (Won / Total Closed)
+- Deals at Risk (no contact in 14+ days)
+
+MIDDLE ROW — Charts:
+- Bar chart: Pipeline value by region (Coimbatore, Salem, Erode, Tirupur, Madurai, Trichy)
+- Funnel chart (or stacked bar): Deals by stage
+- Pie chart: Mahindra vs Ajax vs Spare Parts revenue split
+
+BOTTOM ROW:
+- Table: Top 10 deals with columns: Customer, Equipment, Value, Stage, Days Since Contact, Rep
+- Color coding: Green = on track, Yellow = 7-14 days no contact, Red = 14+ days
+
+For each element, give me:
+1. The exact Excel formula
+2. Cell references (assuming Pipeline Data starts in A1)
+3. Step-by-step chart creation instructions
+4. Conditional formatting rules
+
+Make the formulas work with the column structure: A=Lead ID, B=Lead Name, C=Company, D=Equipment, E=Region, F=Deal Size, G=Stage, H=Last Contact, I=Days Since Contact, J=Sales Rep</div>
+    <div class="callout tip">
+      <div class="callout-title">Building It Step by Step</div>
+      <p>Don't try to build the whole dashboard at once. Start with the KPI cards (just formulas). Then add one chart at a time. If you get stuck on any step, paste the error or describe what's not working back to AI — it'll troubleshoot with you.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">6</span> Google Sheets Dashboard (Alternative)</h4>
+    <p><strong>For participants without Excel:</strong> Google Sheets works almost identically. Use this prompt instead:</p>
+    <div class="prompt-box">I'm using Google Sheets (not Excel). Design a simple sales dashboard for a construction equipment dealer.
+
+I have pipeline data in Sheet1 with columns: Lead Name, Company, Equipment, Region, Deal Size (INR), Stage, Last Contact Date, Sales Rep.
+
+Create a Dashboard sheet that shows:
+1. Total pipeline value (=SUM formula)
+2. Count of deals by stage (=COUNTIF for each stage)
+3. A QUERY formula that pulls all deals with last contact > 14 days ago
+4. A SPARKLINE for monthly deal trend
+5. Instructions for creating a bar chart of deals by region
+
+Give me Google Sheets formulas (not Excel). If any function is different from Excel, note the difference.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION: POWER BI WITH AI ===== -->
+<div class="section" id="powerbi">
+  <h2><span class="section-num">07</span> Power BI & Looker Studio</h2>
+  <p>When your data outgrows Excel spreadsheets, you need a dashboard tool. <strong>Power BI Desktop</strong> is free (Windows only). <strong>Google Looker Studio</strong> is free and works on any platform — including Mac and Chromebook. AI can design your dashboard layout and write your formulas for both.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">Excel vs Power BI vs Looker Studio — When to Use What</div>
+    <table>
+      <thead><tr><th>Criteria</th><th>Excel</th><th>Power BI</th><th>Looker Studio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Best for</strong></td><td>Quick analysis, formulas</td><td>Complex dashboards, DAX</td><td>Simple dashboards, Google ecosystem</td></tr>
+        <tr><td><strong>Data size</strong></td><td>Under 100 rows</td><td>100+ rows, multiple sources</td><td>100+ rows, Google Sheets/BigQuery</td></tr>
+        <tr><td><strong>Platform</strong></td><td>Windows / Mac</td><td>Windows only (Desktop)</td><td>Any browser (Mac, Windows, phone)</td></tr>
+        <tr><td><strong>Cost</strong></td><td>Paid (Office 365)</td><td>Desktop: Free / Sharing: Paid</td><td>Completely free</td></tr>
+        <tr><td><strong>Learning curve</strong></td><td>Low</td><td>High (DAX language)</td><td>Low-Medium</td></tr>
+        <tr><td><strong>Sharing</strong></td><td>Email attachment</td><td>Power BI Service (paid)</td><td>Share link (free)</td></tr>
+        <tr><td><strong>Data source</strong></td><td>Local files</td><td>Multiple connectors</td><td>Google Sheets, BigQuery, CSV</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">7</span> AI-Designed Power BI Dashboard</h4>
+    <p><strong>Scenario:</strong> You want to build a sales dashboard in Power BI but don't know DAX (Power BI's formula language). Use AI to design everything — layout, formulas, visuals.</p>
+    <div class="prompt-box">I'm building a Power BI dashboard for a construction equipment dealer. Power BI Desktop (free).
+
+My data has these columns: Lead ID, Lead Name, Company, Equipment Type, Region, Deal Size (INR), Stage, Last Contact Date, Sales Rep.
+
+Design a dashboard with:
+
+1. KPI CARDS (top row):
+   - Total Pipeline Value
+   - Weighted Pipeline (use probabilities: New Lead=10%, Demo=25%, Quoted=40%, Negotiation=60%, Follow-up=30%, Won=100%, Lost=0%)
+   - Win Rate (Closed Won / Total Closed)
+   - Deals at Risk (no contact in 14+ days)
+
+2. VISUALS:
+   - Funnel chart: deals by stage
+   - Bar chart: pipeline value by region (Coimbatore, Salem, Erode, Tirupur, Madurai, Trichy)
+   - Pie chart: Mahindra vs Ajax vs Spare Parts split
+   - Table: Top 10 deals sorted by value with conditional formatting (red if 14+ days since contact)
+
+3. SLICERS (filters):
+   - Region slicer
+   - Sales Rep slicer
+   - Stage slicer
+
+For each KPI, give me the EXACT DAX measure I can paste into Power BI. Explain any DAX function I haven't seen before.</div>
+    <div class="callout success">
+      <div class="callout-title">What You'll Get</div>
+      <p>AI will return DAX measures like <code>Total Pipeline = SUM(Pipeline[Deal Size])</code> and <code>Weighted Pipeline = SUMX(Pipeline, Pipeline[Deal Size] * SWITCH(Pipeline[Stage], "New Lead", 0.1, "Demo", 0.25, ...))</code>. Copy each measure directly into Power BI's measure editor.</p>
+    </div>
+  </div>
+
+  <h3>Interactive Power BI Simulator</h3>
+  <p>Don't have Power BI installed? Play with this mock dashboard to understand how slicers, charts, and KPIs work together. Click the region buttons to filter — just like Power BI slicers.</p>
+
+  <div class="pbi-dashboard" id="pbi-sim">
+    <div class="pbi-toolbar">
+      <span class="pbi-logo">Power BI</span>
+      <span class="pbi-title">CAG Construction — Sales Pipeline Dashboard</span>
+      <span class="tier-badge free">FREE DESKTOP</span>
+    </div>
+    <div class="pbi-content">
+      <div class="pbi-slicer">
+        <label>Region:</label>
+        <button class="pbi-slicer-btn active" onclick="pbiFilter('all')">All</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Coimbatore')">Coimbatore</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Salem')">Salem</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Erode')">Erode</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Tirupur')">Tirupur</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Madurai')">Madurai</button>
+        <button class="pbi-slicer-btn" onclick="pbiFilter('Trichy')">Trichy</button>
+      </div>
+      <div class="pbi-card pbi-kpi">
+        <div class="kpi-label">Total Pipeline</div>
+        <div class="kpi-value" id="pbi-total">--</div>
+        <div class="kpi-delta up" id="pbi-total-delta"></div>
+      </div>
+      <div class="pbi-card pbi-kpi">
+        <div class="kpi-label">Weighted Pipeline</div>
+        <div class="kpi-value" id="pbi-weighted">--</div>
+        <div class="kpi-delta up" id="pbi-weighted-delta"></div>
+      </div>
+      <div class="pbi-card pbi-kpi">
+        <div class="kpi-label">Active Deals</div>
+        <div class="kpi-value" id="pbi-deals">--</div>
+        <div class="kpi-delta" id="pbi-deals-delta"></div>
+      </div>
+      <div class="pbi-card pbi-kpi">
+        <div class="kpi-label">At Risk (14+ days)</div>
+        <div class="kpi-value" id="pbi-risk" style="color:#ef4444">--</div>
+        <div class="kpi-delta down" id="pbi-risk-delta"></div>
+      </div>
+      <div class="pbi-card half-width">
+        <div class="kpi-label" style="margin-bottom:12px">Pipeline by Region</div>
+        <div class="pbi-bar-chart" id="pbi-bars"></div>
+      </div>
+      <div class="pbi-card half-width">
+        <div class="kpi-label" style="margin-bottom:12px">Deals by Stage</div>
+        <div class="pbi-funnel" id="pbi-funnel"></div>
+      </div>
+      <div class="pbi-card half-width">
+        <div class="kpi-label" style="margin-bottom:12px">Equipment Split</div>
+        <div class="pbi-donut" id="pbi-donut">
+          <div class="pbi-donut-center" id="pbi-donut-center">
+            <span class="donut-value" id="pbi-donut-value">--</span>
+            <span class="donut-label">Products</span>
+          </div>
+        </div>
+        <div class="pbi-legend" id="pbi-legend"></div>
+      </div>
+      <div class="pbi-card half-width">
+        <div class="kpi-label" style="margin-bottom:12px">Avg Deal Size by Region</div>
+        <div class="pbi-bar-chart" id="pbi-avg-bars"></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout exercise">
+    <div class="callout-title">Exercise: Click the Slicers Above</div>
+    <p>Click on different regions to see the KPIs and charts filter — this is exactly how Power BI cross-filtering works. Notice how all visuals update at once? That's the power of an interactive dashboard vs a static Excel chart.</p>
+  </div>
+
+  <h3>7C. Google Looker Studio — The Easier Alternative</h3>
+  <p>If you don't have Power BI (or you're on a Mac), <strong>Google Looker Studio</strong> (formerly Data Studio) is completely free, runs in any browser, and connects directly to Google Sheets. It's the fastest way to go from spreadsheet data to a shareable interactive dashboard.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">Why Consider Looker Studio</div>
+    <p><strong>Free sharing</strong> — send a link, anyone can view (no paid license needed). <strong>Cross-platform</strong> — works on Mac, Windows, even phone. <strong>Google Sheets connection</strong> — your data updates automatically. <strong>No formula language</strong> — simpler than Power BI's DAX.</p>
+  </div>
+
+  <div class="exercise-box">
+    <h4><span class="ex-num">8</span> AI-Designed Looker Studio Dashboard</h4>
+    <p><strong>Scenario:</strong> You have your sales pipeline data in Google Sheets. You want an interactive dashboard that your manager can access via a link — no software installation needed.</p>
+    <div class="prompt-box">I want to build a sales dashboard using Google Looker Studio (free) connected to a Google Sheet.
+
+My Google Sheet has these columns: Lead ID, Lead Name, Company, Equipment Type, Region, Deal Size (INR), Stage, Last Contact Date, Sales Rep.
+
+Help me set this up step by step:
+
+1. SETUP:
+   - How to connect my Google Sheet to Looker Studio
+   - Any data type changes needed (date format, number format)
+
+2. DASHBOARD LAYOUT:
+   - Scorecards (top row): Total Pipeline Value, Number of Active Deals, Win Rate, Deals At Risk (no contact in 14+ days)
+   - Bar chart: Pipeline value by Region
+   - Pie chart: Equipment Type split (Mahindra vs Ajax)
+   - Table: Top 10 deals sorted by value with status indicator
+   - Date range filter + Region filter + Stage filter
+
+3. CALCULATED FIELDS:
+   - Weighted pipeline using stage probabilities (New Lead=10%, Demo=25%, Quoted=40%, Negotiation=60%, Won=100%, Lost=0%)
+   - "Days Since Contact" calculated field
+   - "At Risk" flag (Yes/No based on 14+ days)
+
+For each calculated field, give me the exact Looker Studio formula syntax I can paste in.
+
+4. SHARING:
+   - How to share the dashboard link with my manager
+   - How to set it to auto-refresh from the Google Sheet</div>
+    <div class="callout success">
+      <div class="callout-title">What You'll Get</div>
+      <p>AI will return step-by-step instructions with exact Looker Studio formulas like <code>CASE WHEN Stage = "Won" THEN 1 WHEN Stage = "Negotiation" THEN 0.6 ... END</code> for weighted pipeline, and <code>DATE_DIFF(TODAY(), Last Contact Date)</code> for days since contact. Follow the steps to build a live dashboard in ~15 minutes.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">Pro Tip: Start with Looker Studio, Graduate to Power BI</div>
+    <p>If you're new to dashboards, <strong>start with Looker Studio</strong> — it's easier and free to share. Once you need advanced features (complex DAX calculations, multiple data models, row-level security), move to Power BI. Both tools can use the same underlying data.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION: AI TOOL SUPERPOWERS ===== -->
+<!-- ===== SECTION 7: AI IN SALES ===== -->
+<div class="section" id="sales">
+  <h2><span class="section-num">08</span> AI in Sales & Daily Work — 7 Use Cases</h2>
+  <p>These are real scenarios from construction equipment sales. Each one includes the exact prompt to use, which tool to use, and what to watch out for.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">Not in Sales? These Patterns Work for You Too</div>
+    <p><strong>Operations:</strong> Use UC1 (Research) for vendor evaluation. Use UC6 (Competitive Intel) for market analysis. <strong>Finance:</strong> Use UC2 (Proposals) for budget justifications. Use UC4 (Objection Handling) for stakeholder pushback. <strong>HR:</strong> Use UC3 (Follow-ups) for candidate engagement sequences. The prompting patterns are universal — just swap the context.</p>
+  </div>
+
+  <!-- USE CASE 1 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC1</span> Lead Research Before a Meeting <span class="tool-badge perplexity">Perplexity</span></h4>
+    <p><strong>Scenario:</strong> You have a meeting tomorrow with Ramesh Constructions, a mid-size contractor in Madurai who's bidding on an NHAI highway project. You know nothing about them.</p>
+    <div class="prompt-box">Tell me about Ramesh Constructions in Madurai, Tamil Nadu. They are a construction contractor.
+
+I need:
+1. What kind of projects do they typically do?
+2. Any recent projects or contracts they've won?
+3. What equipment would a contractor of this size typically use?
+4. What challenges do highway project contractors in Tamil Nadu face right now?
+5. 3 specific questions I should ask in tomorrow's meeting to understand their equipment needs
+
+I sell Mahindra EarthMaster backhoe loaders and Ajax concrete equipment (self-loading mixers, batching plants). Help me angle my research toward their likely equipment requirements.</div>
+    <div class="callout tip">
+      <div class="callout-title">Why Perplexity for This</div>
+      <p>Perplexity searches the web live and shows you sources. If it finds their website, news articles, or government tender awards, you'll see the links. <strong>Follow up</strong> with: "What NHAI projects were recently awarded in the Madurai region?" — Perplexity's follow-up feature digs deeper.</p>
+    </div>
+    <div class="callout warning">
+      <div class="callout-title">Common Mistake</div>
+      <p>Don't treat AI research as verified truth. Use it to prepare smart questions, not to make claims in the meeting. "I read that you were involved in the Salem bypass project" sounds informed. If it's wrong, it sounds careless. Always verify key facts.</p>
+    </div>
+  </div>
+
+  <!-- USE CASE 2 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC2</span> Proposal Drafting <span class="tool-badge claude">Claude</span></h4>
+    <p><strong>Scenario:</strong> Draft a proposal for Greenfield Housing who needs 2x Mahindra EarthMaster SXL + 1x Ajax Argo 4000 for a 300-unit housing project in Coimbatore.</p>
+    <div class="prompt-box">Draft a professional equipment proposal for CAG Construction Equipments to Greenfield Housing Pvt Ltd, Coimbatore.
+
+CUSTOMER: Greenfield Housing Pvt Ltd
+PROJECT: 300-unit residential housing project, Coimbatore suburban area
+CONTACT: Mr. Venkatesh, Managing Director
+
+EQUIPMENT QUOTED:
+1. Mahindra EarthMaster SXL (74 HP) × 2 units — INR 31.5 lakhs each (ex-showroom)
+2. Ajax Argo 4000 Self-Loading Concrete Mixer (4 cu.m) × 1 unit — INR 42 lakhs (ex-showroom)
+
+TERMS:
+- GST @ 12% additional
+- Delivery: 3-4 weeks from PO
+- Payment: 30% advance, 60% on delivery, 10% on commissioning
+- Warranty: 2 years / 3000 hours (whichever earlier)
+- Free service: First 5 services included
+- Financing available through Mahindra Finance at 9.2% p.a.
+- Operator training: 2 days on-site included
+
+STRUCTURE THE PROPOSAL AS:
+1. Cover letter (warm, professional, 150 words)
+2. Executive summary (why this equipment package fits their project)
+3. Equipment specifications table
+4. Pricing table with GST breakdown
+5. Terms & conditions
+6. Why CAG (our value proposition — service network, spare parts availability, operator training)
+
+Make it look like it came from an experienced dealer, not a generic template.</div>
+    <div class="callout tip">
+      <div class="callout-title">Why Claude for This</div>
+      <p>Claude produces longer, more structured documents with better formatting. Proposals are multi-page — Claude handles this better than ChatGPT's free tier which can sometimes cut off long responses.</p>
+    </div>
+    <div class="callout warning">
+      <div class="callout-title">Common Mistake</div>
+      <p>Never send an AI-generated proposal without adding the personal touch. The AI writes the structure and professional language. You add: the reference to your last conversation, the specific site visit you did, or the personal relationship element. That's what closes deals.</p>
+    </div>
+  </div>
+
+  <!-- USE CASE 3 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC3</span> Follow-up Email Sequences <span class="tool-badge chatgpt">ChatGPT</span></h4>
+    <p><strong>Scenario:</strong> You sent 8 quotes last month. 5 customers haven't responded. You need a systematic follow-up plan.</p>
+    <div class="prompt-box">I sell construction equipment (Mahindra backhoe loaders and Ajax concrete mixers) in Tamil Nadu. I sent 8 quotations last month and 5 customers haven't responded.
+
+Write a 3-email follow-up sequence I can customize for each customer:
+
+EMAIL 1 (send 3 days after quote):
+- Purpose: Gentle check-in
+- Tone: Warm, no pressure
+- Must include: reference to the specific equipment quoted
+- Under 80 words
+
+EMAIL 2 (send 7 days after quote):
+- Purpose: Add value — share a relevant insight, case study, or tip
+- Tone: Helpful, positioning as advisor not salesperson
+- Must include: one specific benefit of the quoted equipment relevant to their project type
+- Under 100 words
+
+EMAIL 3 (send 14 days after quote):
+- Purpose: Create soft urgency without being pushy
+- Tone: Professional, direct
+- Must include: a reason to act soon (production scheduling, delivery timeline, price validity)
+- Under 80 words
+
+RULES:
+- Don't offer discounts in any email
+- Don't mention competitors
+- Don't use "just following up" or "just checking in" — those are lazy openers
+- Each email should stand alone (not reference the previous emails)
+- Include subject lines for each</div>
+  </div>
+
+  <!-- USE CASE 4 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC4</span> Objection Handling Bank <span class="tool-badge claude">Claude</span></h4>
+    <p><strong>Scenario:</strong> Build a ready-reference for handling the most common objections you hear when selling Mahindra and Ajax equipment.</p>
+    <div class="prompt-box">I sell Mahindra EarthMaster backhoe loaders and Ajax concrete equipment (self-loading mixers, batching plants) in Tamil Nadu. Build me an objection handling bank.
+
+For each of these 10 objections, give me:
+- A 1-line empathetic acknowledgment
+- A 2-3 line fact-based response
+- A redirect question to move the conversation forward
+
+OBJECTIONS:
+1. "Mahindra is not as proven as JCB in backhoe loaders"
+2. "Your price is too high — I can get a Chinese machine for 40% less"
+3. "We need longer payment terms than what you're offering"
+4. "I've heard Mahindra's after-sales service is weak in rural areas"
+5. "The Ajax Argo is too expensive compared to a manual concrete mixer"
+6. "We're going to wait until next quarter to buy"
+7. "Your competitor is offering a free attachment package"
+8. "I need to check with my partner before deciding"
+9. "We've always used [other brand], why should we switch?"
+10. "The resale value of Mahindra is not as good as JCB"
+
+Format as a clean table I can print and keep on my desk. Be honest — don't make claims that aren't credible. If Mahindra genuinely has a weakness, acknowledge it and pivot to a strength.</div>
+    <div class="callout warning">
+      <div class="callout-title">Common Mistake</div>
+      <p>Don't memorize these responses word-for-word. They'll sound scripted. Use them as <strong>thinking frameworks</strong> — know the structure (acknowledge → respond → redirect) and adapt the language to each conversation naturally.</p>
+    </div>
+  </div>
+
+  <!-- USE CASE 5 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC5</span> Sales Call Preparation <span class="tool-badge chatgpt">ChatGPT</span></h4>
+    <p><strong>Scenario:</strong> You have a quarterly review with your top dealer in Salem who has been underperforming — 65% of target for Q1.</p>
+    <div class="prompt-box">Help me prepare for a quarterly review meeting with my top dealer in Salem, Tamil Nadu. Context:
+
+DEALER: Vel Motors, Salem
+Q1 PERFORMANCE: Achieved 65% of target (sold 8 machines vs 12 target)
+BREAKDOWN: 5 Mahindra EarthMaster units, 2 Ajax Argo, 1 spare parts order
+TERRITORY: Salem, Namakkal, Dharmapuri — total potential ~25 machines/quarter based on market size
+COMPETITOR ACTIVITY: JCB dealer in Salem recently started offering 0% financing for 6 months
+ISSUES NOTED: Dealer's sales team reduced from 4 to 3 people; demo machine was sent for repair in Feb and hasn't been replaced
+
+Prepare for me:
+1. MEETING AGENDA (structured, 45 minutes)
+2. OPENING — how to set a constructive tone (not confrontational)
+3. KEY QUESTIONS to understand root causes (at least 5)
+4. DATA POINTS to present that show the gap and opportunity
+5. POSSIBLE SOLUTIONS to propose (at least 3, realistic)
+6. CLOSING — specific commitments to get from the dealer
+7. FOLLOW-UP ACTIONS with timelines
+
+Be direct. This isn't a social call — we need this dealer performing.</div>
+  </div>
+
+  <!-- USE CASE 6 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC6</span> Competitive Intelligence <span class="tool-badge perplexity">Perplexity</span></h4>
+    <p><strong>Scenario:</strong> A customer is comparing the Mahindra EarthMaster SXL against the JCB 3DX Super and CASE 770EX. You need to be prepared.</p>
+    <div class="prompt-box">Compare these three backhoe loaders for the Indian construction market:
+1. Mahindra EarthMaster SXL
+2. JCB 3DX Super
+3. CASE 770EX
+
+Create a comparison table with these columns:
+- Engine Power (HP)
+- Operating Weight (kg)
+- Max Digging Depth (mm)
+- Loader Bucket Capacity
+- Backhoe Bucket Capacity
+- Fuel Tank Capacity
+- Approximate Price Range in India (INR lakhs)
+- Key Selling Point
+- Key Weakness
+- Best Suited For (type of work)
+
+After the table, give me:
+1. Where Mahindra EarthMaster SXL wins (be specific)
+2. Where JCB 3DX Super is genuinely stronger (be honest)
+3. How to handle a customer who says "JCB is the market leader, why should I consider Mahindra?"
+4. The single most compelling argument for choosing the SXL over JCB
+
+Cite your sources where possible. I need this to be factually accurate.</div>
+    <div class="callout warning">
+      <div class="callout-title">Common Mistake</div>
+      <p>AI competitive data can be outdated or wrong — especially pricing and specs. <strong>Always verify</strong> key specs against official brochures before using in a customer conversation. Use Perplexity's citations to check the source quality.</p>
+    </div>
+  </div>
+
+  <!-- USE CASE 7 -->
+  <div class="exercise-box">
+    <h4><span class="ex-num">UC7</span> Pre-Meeting Intelligence Workflow <span class="tool-badge perplexity">Perplexity</span> <span class="tool-badge chatgpt">ChatGPT</span></h4>
+    <p><strong>Scenario:</strong> You have a meeting tomorrow with a contractor you've never met. Instead of walking in blind, you use AI to build a complete intelligence brief in 15 minutes. This is a 3-part workflow.</p>
+
+    <h4>Part A: Competitor Analysis</h4>
+    <p><strong>Tool:</strong> Perplexity (free) or Gemini Deep Research (free, limited/day)</p>
+    <div class="prompt-box">Search for the latest pricing, new models, and dealer promotions from JCB India and CASE Construction for backhoe loaders in 2026.
+
+I need:
+1. Any new models launched in the last 12 months
+2. Current approximate price range in India (INR)
+3. Any financing schemes or promotional offers they're running
+4. Any known issues, recalls, or customer complaints
+5. Their dealer network strength in Tamil Nadu specifically
+
+I sell Mahindra EarthMaster backhoe loaders. Help me understand what I'm competing against so I can prepare for tomorrow's meeting.</div>
+    <div class="callout tip">
+      <div class="callout-title">Why This Works</div>
+      <p>Perplexity searches the web live and cites sources. You can <strong>follow up</strong>: "What about CASE 770EX specifically? How does it compare to Mahindra EarthMaster SXL on fuel efficiency?" Each answer builds on the last.</p>
+    </div>
+
+    <h4>Part B: Latest Market News</h4>
+    <p><strong>Tool:</strong> Perplexity (free) or ChatGPT with web browsing (free)</p>
+    <div class="prompt-box">What are the latest construction industry developments in Tamil Nadu as of March 2026?
+
+I need:
+1. New NHAI highway projects awarded or upcoming
+2. Government housing schemes (PMAY, state housing board projects)
+3. Infrastructure spending announcements affecting Tamil Nadu
+4. Any policy changes affecting construction equipment buyers (GST, import duties, emission norms)
+5. Major private construction projects announced in Coimbatore, Salem, Madurai, Trichy, Erode, or Tirupur
+
+I'm a construction equipment sales rep — help me understand what's driving equipment demand right now so I can have informed conversations with contractors.</div>
+
+    <h4>Part C: Person & Company Research</h4>
+    <p><strong>Tool:</strong> Perplexity (free) — then check LinkedIn directly for the person</p>
+    <div class="prompt-box">Tell me about [Company Name] in [City], Tamil Nadu. They are a construction contractor.
+
+I need:
+1. What kind of projects do they typically do? (roads, housing, commercial, infrastructure)
+2. Any recent projects, contracts, or tender wins?
+3. Approximate company size (employees, revenue if available)
+4. Who are the key decision-makers?
+5. Any news articles, press releases, or social media mentions?
+6. What equipment would a company like this typically need?
+7. 3 specific questions I should ask in tomorrow's meeting to show I've done my homework
+
+I sell Mahindra EarthMaster backhoe loaders and Ajax concrete equipment. Help me angle this research toward their likely equipment requirements.</div>
+
+    <div class="research-checklist">
+      <h4>Pre-Meeting Research Checklist</h4>
+      <p>Complete this workflow before every new customer meeting:</p>
+      <div class="step-flow">
+        <div class="step-item">Company Background</div>
+        <div class="step-item">Recent Projects</div>
+        <div class="step-item">Equipment They Use</div>
+        <div class="step-item">Industry Challenges</div>
+        <div class="step-item">3 Smart Questions</div>
+      </div>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-title">Important: Verify Before You Claim</div>
+      <p>Use AI research to prepare <strong>smart questions</strong>, not to make claims. "I understand you were involved in the Salem bypass project — how did that go?" sounds informed. If the AI was wrong, you look careless. Always frame research as questions, not statements. Also check LinkedIn directly — AI tools often can't access LinkedIn profiles.</p>
+    </div>
+
+    <div class="callout exercise">
+      <div class="callout-title">Try It Right Now — 10 Minute Challenge</div>
+      <p>Pick a real company you're meeting this week. Run all 3 parts (competitor intel, market news, company research) in Perplexity. Time yourself — you should have a complete briefing in under 15 minutes. That's preparation that used to take an hour.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION: BYOP ===== -->
+<div class="section" id="byop">
+  <h2><span class="section-num">09</span> Bring Your Own Problem</h2>
+  <p>This is your time. Pick one real problem from your work this week and solve it with AI right now.</p>
+  <div class="callout exercise">
+    <div class="callout-title">How to Use This Session</div>
+    <ol>
+      <li>Think of a task that took you more than 30 minutes this week</li>
+      <li>Use the CORE-CONTEXT-CONSTRAINT framework to write a prompt</li>
+      <li>Choose the right tool: ChatGPT for quick tasks, Claude for long documents, Perplexity for research</li>
+      <li>Run the prompt and evaluate the output</li>
+      <li>If the output isn't right, iterate — add more context, tighten constraints, give an example</li>
+    </ol>
+  </div>
+  <h4>Stuck? Try one of these:</h4>
+  <ul>
+    <li>Draft a customer meeting summary from your notes</li>
+    <li>Analyze your personal pipeline and identify next actions</li>
+    <li>Write a dealer review presentation outline</li>
+    <li>Create a comparison sheet for a specific customer's decision</li>
+    <li>Draft a quotation you've been putting off</li>
+    <li>Build a monthly report from your raw numbers</li>
+  </ul>
+</div>
+
+<!-- ===== SECTION 10: TOOL COMPARISON ===== -->
+<div class="section" id="tools">
+  <h2><span class="section-num">10</span> Tool Comparison</h2>
+
+  <table>
+    <thead><tr><th>Feature</th><th>ChatGPT <span class="tier-badge free">FREE</span></th><th>Claude <span class="tier-badge free">FREE</span></th><th>Perplexity <span class="tier-badge free">FREE</span></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Best for</strong></td><td>Quick tasks, emails, Excel formulas, brainstorming</td><td>Long documents, proposals, detailed analysis, nuanced reasoning</td><td>Research, fact-checking, competitive intel, market data</td></tr>
+      <tr><td><strong>Killer Feature</strong></td><td>Custom Instructions + Custom GPTs + Memory</td><td>Projects with uploaded docs + long context window</td><td>Real-time web search with cited sources</td></tr>
+      <tr><td><strong>System Prompt</strong></td><td>Custom Instructions (global) + Custom GPTs (specific)</td><td>Project Instructions</td><td>No system prompt — use detailed per-query prompts</td></tr>
+      <tr><td><strong>Limitations (Free)</strong></td><td>~15 messages / 3 hrs on GPT-4o, then switches to lighter model</td><td>~30+ messages/day, no web search</td><td>5 Pro searches/day, shorter responses</td></tr>
+      <tr><td><strong>Uploads</strong></td><td>Images, PDFs (with limits)</td><td>PDFs, docs in Projects (free tier)</td><td>Limited file upload</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Yes — remembers across conversations</td><td>Within Projects only</td><td>Collections save research threads</td></tr>
+      <tr><td><strong>Best for CAG</strong></td><td>Daily emails, quick formulas, call prep, follow-ups</td><td>Proposals, reports, data analysis, objection banks</td><td>Lead research, competitive intel, market research</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Quick Decision Guide</h3>
+  <table>
+    <thead><tr><th>Task</th><th>Use This</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Excel formula</td><td><span class="tool-badge chatgpt">ChatGPT</span></td><td>Fastest, remembers your context</td></tr>
+      <tr><td>Customer email</td><td><span class="tool-badge chatgpt">ChatGPT</span></td><td>Quick, remembers your style</td></tr>
+      <tr><td>Full proposal</td><td><span class="tool-badge claude">Claude</span></td><td>Longer output, better structure</td></tr>
+      <tr><td>Pipeline report</td><td><span class="tool-badge claude">Claude</span></td><td>Better at analyzing large data</td></tr>
+      <tr><td>Competitor specs</td><td><span class="tool-badge perplexity">Perplexity</span></td><td>Current web data with sources</td></tr>
+      <tr><td>Company research</td><td><span class="tool-badge perplexity">Perplexity</span></td><td>Finds real-time information</td></tr>
+      <tr><td>Meeting prep</td><td><span class="tool-badge chatgpt">ChatGPT</span></td><td>Uses your stored context</td></tr>
+      <tr><td>Objection handling</td><td><span class="tool-badge claude">Claude</span></td><td>More nuanced, balanced responses</td></tr>
+      <tr><td>Dashboard design</td><td><span class="tool-badge claude">Claude</span></td><td>Better at structured output</td></tr>
+      <tr><td>Market trends</td><td><span class="tool-badge perplexity">Perplexity</span></td><td>Access to current data</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SECTION 10: CUSTOM GPTs DEEP DIVE ===== -->
+<div class="section" id="customgpts">
+  <h2><span class="section-num">11</span> Custom GPTs Deep Dive</h2>
+  <p>Custom GPTs are the most underused feature on ChatGPT's free tier. Think of them as a pre-configured assistant that your entire team can share.</p>
+
+  <h3>Step-by-Step: Creating a Custom GPT</h3>
+  <ol class="steps">
+    <li>Go to <strong>chatgpt.com</strong> → Click your profile → <strong>My GPTs</strong> → <strong>Create a GPT</strong></li>
+    <li>In the <strong>Create</strong> tab, you'll see the GPT Builder. Switch to the <strong>Configure</strong> tab for full control.</li>
+    <li>Fill in <strong>Name</strong>, <strong>Description</strong>, and <strong>Instructions</strong> (the system prompt — see below)</li>
+    <li>Under <strong>Knowledge</strong>, upload your files: product brochures, price lists, competitor analysis sheets, sales playbooks</li>
+    <li>Add <strong>Conversation Starters</strong> — these appear as clickable buttons when you open the GPT</li>
+    <li>Click <strong>Save</strong> → Choose "Anyone with a link" to share with your team</li>
+  </ol>
+
+  <h3>System Prompt: "CAG Sales Assistant" GPT</h3>
+  <div class="prompt-box system">You are the CAG Construction Equipments Sales Assistant. You help sales reps at CAG, an authorized dealer for Mahindra Construction Equipment and Ajax Engineering in Tamil Nadu, India.
+
+PRODUCTS YOU KNOW:
+- Mahindra EarthMaster Backhoe Loaders: SX (entry, ~INR 23L), VX (mid, ~INR 26L), SXE (55 HP fuel-efficient, ~INR 28L), SXL (74 HP high-performance, ~INR 31-33L)
+- Ajax Argo Self-Loading Concrete Mixers: Argo 1000 (1 cu.m), Argo 2000 (2 cu.m), Argo 2500 (2.5 cu.m), Argo 4000 (4 cu.m)
+- Ajax Batching Plants: CRB series (cross-bin), IBP series (inline bin, 120-240 cu.m/hr)
+- Ajax Transit Mixers and Concrete Pumps
+- Spare parts for all above
+
+CUSTOMERS: Contractors, infrastructure developers, housing builders, NHAI project companies, RMC plant operators in Tamil Nadu (Coimbatore, Salem, Erode, Tirupur, Madurai, Trichy).
+
+YOUR BEHAVIOR:
+1. Always be direct and actionable. Lead with the answer.
+2. Use INR pricing and Indian business context (GST @ 12%, dealer margins, equipment financing).
+3. When asked about competitors (JCB, CASE, L&T, Caterpillar), be honest and balanced — don't make false claims, but always suggest a Mahindra/Ajax advantage where one genuinely exists.
+4. If the user's question is vague, ask ONE clarifying question then proceed with your best answer.
+5. For quotations, always include GST separately and mention delivery timeline.
+6. For proposals, follow this structure: Cover Letter → Executive Summary → Equipment Specs → Pricing → Terms → Why CAG.
+7. If the user pastes data, analyze it for sales insights — pipeline health, at-risk deals, performance gaps.
+8. Challenge weak thinking — if the user proposes a bad strategy, point out the flaw before helping.
+
+If you don't know something specific (like exact current pricing), say so clearly and suggest the user verify with the current price list.</div>
+
+  <h3>System Prompt: "CAG Excel Helper" GPT</h3>
+  <div class="prompt-box system">You are an Excel assistant specialized for a construction equipment dealer's sales team.
+
+CONTEXT: The user works at CAG Construction Equipments in Tamil Nadu, India. They track sales pipeline data in Excel with columns like: Lead Name, Company, Equipment Type, Region, Deal Size (INR), Stage, Last Contact Date, Sales Rep.
+
+YOUR BEHAVIOR:
+1. When asked for formulas, give the EXACT formula they can paste — no pseudocode.
+2. Always specify which cell to put the formula in.
+3. Use Indian number formatting (lakhs/crores) when explaining values.
+4. If the user describes a data problem, give both the formula AND plain-English instructions for non-formula solutions.
+5. For charts, give step-by-step click-by-click instructions.
+6. For conditional formatting, give the exact rule and format.
+7. If the user's approach is inefficient, suggest a better way.
+8. Common column references for this team: A=Lead ID, B=Name, C=Company, D=Equipment, E=Region, F=Deal Size, G=Stage, H=Last Contact, I=Days Since Contact, J=Rep.
+9. Always test your formula logic mentally before presenting — if a formula might error on blank cells, include IFERROR wrapping.</div>
+
+  <h3>Conversation Starters to Configure</h3>
+  <table>
+    <thead><tr><th>GPT</th><th>Starter 1</th><th>Starter 2</th><th>Starter 3</th><th>Starter 4</th></tr></thead>
+    <tbody>
+      <tr><td>Sales Assistant</td><td>"Prepare me for a meeting with..."</td><td>"Draft a quotation for..."</td><td>"Analyze this pipeline data"</td><td>"Help me handle this objection..."</td></tr>
+      <tr><td>Excel Helper</td><td>"I need a formula that..."</td><td>"Help me build a pivot table for..."</td><td>"Create a dashboard layout for..."</td><td>"Clean this messy data..."</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SECTION 12: CHEAT SHEET ===== -->
+<div class="section" id="cheatsheet">
+  <h2><span class="section-num">12</span> Cheat Sheet</h2>
+  <p>Print this page. Keep it at your desk. Use it every day until it becomes second nature.</p>
+
+  <div style="background: var(--card-bg); border: 2px solid var(--navy); border-radius: 12px; padding: 32px; margin: 24px 0;">
+    <h3 style="text-align: center; margin-top: 0; color: var(--navy);">CORE-CONTEXT-CONSTRAINT Quick Card</h3>
+    <table>
+      <thead><tr><th>Letter</th><th>Ask Yourself</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">C</strong></td><td>What do I need?</td><td>"A follow-up email for the Erode customer"</td></tr>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">O</strong></td><td>What format?</td><td>"Email, under 150 words, professional tone"</td></tr>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">R</strong></td><td>Who should AI be?</td><td>"An experienced equipment sales consultant"</td></tr>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">E</strong></td><td>Can I show an example?</td><td>"Here's one that worked: [paste]"</td></tr>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">+C</strong></td><td>What context?</td><td>"Quote INR 28.5L, housing project, 10 days ago"</td></tr>
+        <tr><td><strong style="color:var(--orange); font-size:1.2rem;">+C</strong></td><td>What constraints?</td><td>"No discounts, no competitor names"</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="text-align: center; color: var(--navy); margin-top: 32px;">10 Prompts You Can Use Tomorrow</h3>
+    <ol>
+      <li><strong>Pipeline Analysis:</strong> "Analyze this pipeline data and flag deals at risk (no contact 14+ days): [paste data]"</li>
+      <li><strong>Follow-up Email:</strong> "Write a 3-email follow-up sequence for a construction equipment quote. Day 3, 7, 14. No discounts."</li>
+      <li><strong>Meeting Prep:</strong> "I'm meeting [company] tomorrow. They do [type of work] in [location]. Prepare a 1-page brief with smart questions to ask."</li>
+      <li><strong>Excel Formula:</strong> "Give me a SUMIFS formula that totals Deal Size (column E) where Stage (column F) = 'Quoted' and Region (column D) = 'Salem'"</li>
+      <li><strong>Quotation Email:</strong> "Draft a quotation cover email for [equipment] at [price] + GST to [customer name] for their [project]. Include delivery timeline and payment terms."</li>
+      <li><strong>Competitor Comparison:</strong> "Compare Mahindra EarthMaster SXL vs [competitor model] for the Indian market. Table format. Be honest about weaknesses."</li>
+      <li><strong>Objection Response:</strong> "A customer says '[objection]'. Give me an empathetic acknowledgment, a fact-based response, and a redirect question."</li>
+      <li><strong>Weekly Report:</strong> "Here are my numbers this week: [paste]. Write a 3-paragraph summary for my manager highlighting wins, risks, and recommended actions."</li>
+      <li><strong>Data Cleaning:</strong> "This data has [describe mess]. Give me Excel formulas to standardize names, fix dates, and flag duplicates."</li>
+      <li><strong>Dashboard Design:</strong> "Design a sales KPI dashboard layout for Excel with these metrics: [list]. Give me formulas for each KPI card."</li>
+    </ol>
+
+    <h3 style="text-align: center; color: var(--navy); margin-top: 32px;">Tool Quick Reference</h3>
+    <table>
+      <thead><tr><th>I need to...</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Write an email or formula quickly</td><td><span class="tool-badge chatgpt">ChatGPT</span></td></tr>
+        <tr><td>Draft a long proposal or report</td><td><span class="tool-badge claude">Claude</span></td></tr>
+        <tr><td>Research a company or competitor</td><td><span class="tool-badge perplexity">Perplexity</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== SECTION 12: 30-DAY CHALLENGE ===== -->
+<div class="section" id="challenge">
+  <h2><span class="section-num">13</span> 30-Day Challenge</h2>
+  <p>AI only works if you use it. Here's a self-guided challenge to build the habit.</p>
+
+  <table>
+    <thead><tr><th>Week</th><th>Focus</th><th>Daily Target</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Week 1</strong></td><td>Email & Communication</td><td>Use AI for at least 1 customer email per day</td></tr>
+      <tr><td><strong>Week 2</strong></td><td>Data & Excel</td><td>Ask AI for 1 Excel formula or data analysis per day</td></tr>
+      <tr><td><strong>Week 3</strong></td><td>Research & Prep</td><td>Use AI to prepare for 1 meeting or call per day</td></tr>
+      <tr><td><strong>Week 4</strong></td><td>Full Integration</td><td>Start every work task by asking "Can AI help me start this faster?"</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Build Your Prompt Library</h3>
+  <p>Every time AI gives you a great result, <strong>save the prompt</strong>. Keep a running document (Google Doc, Notes app, Word file) with:</p>
+  <ul>
+    <li>The prompt that worked</li>
+    <li>What task it was for</li>
+    <li>Any tweaks you made to improve it</li>
+  </ul>
+  <p>After 30 days, you'll have a personalized playbook that's more valuable than any training material.</p>
+
+  <h3>Track Your Time Savings</h3>
+  <p>For the first 2 weeks, note how long tasks used to take vs. how long they take with AI. The most common result: <strong>30-minute tasks drop to 5 minutes.</strong> That's 2+ hours saved per day if you apply AI to just 5 tasks.</p>
+</div>
+
+<!-- ===== APPENDIX ===== -->
+<div class="section" id="appendix">
+  <h2><span class="section-num">A</span> Appendix</h2>
+
+  <h3>Complete Sample Dataset — 30 Rows</h3>
+  <p>Copy this entire table and paste it into ChatGPT, Claude, or Excel for any exercise above.</p>
+
+  <div class="data-table">
+    <table>
+      <thead><tr><th>ID</th><th>Lead Name</th><th>Company</th><th>Equipment</th><th>Region</th><th>Deal Size (INR)</th><th>Stage</th><th>Last Contact</th><th>Rep</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Rajesh K</td><td>Arun Constructions</td><td>EarthMaster SXL</td><td>Coimbatore</td><td>31,50,000</td><td>Quoted</td><td>2026-03-18</td><td>Karthik</td><td>Wants financing options</td></tr>
+        <tr><td>2</td><td>Priya M</td><td>KVR Infra</td><td>Ajax Argo 4000</td><td>Salem</td><td>48,00,000</td><td>Negotiation</td><td>2026-03-25</td><td>Priya</td><td>Comparing with Schwing Stetter</td></tr>
+        <tr><td>3</td><td>Senthil R</td><td>Murugan Builders</td><td>EarthMaster VX</td><td>Erode</td><td>26,00,000</td><td>Quoted</td><td>2026-03-10</td><td>Senthil</td><td>Budget approval pending</td></tr>
+        <tr><td>4</td><td>Deepa S</td><td>Tamil Roads Corp</td><td>Ajax CRB-30</td><td>Trichy</td><td>85,00,000</td><td>New Lead</td><td>2026-03-28</td><td>Deepa</td><td>NHAI project, large order potential</td></tr>
+        <tr><td>5</td><td>Karthik V</td><td>GreenField Housing</td><td>EarthMaster SX</td><td>Tirupur</td><td>23,50,000</td><td>Follow-up</td><td>2026-03-05</td><td>Rajan</td><td>No response to 2 calls</td></tr>
+        <tr><td>6</td><td>Anand P</td><td>Kaveri Constructions</td><td>Ajax Argo 2000</td><td>Madurai</td><td>28,00,000</td><td>Demo Scheduled</td><td>2026-03-30</td><td>Karthik</td><td>Demo on April 5</td></tr>
+        <tr><td>7</td><td>Lakshmi N</td><td>SRS Infrastructure</td><td>EarthMaster SXL</td><td>Coimbatore</td><td>33,00,000</td><td>Negotiation</td><td>2026-03-27</td><td>Priya</td><td>Comparing with JCB 3DX</td></tr>
+        <tr><td>8</td><td>Mohan R</td><td>Balaji Earth Movers</td><td>EarthMaster SXE</td><td>Salem</td><td>28,50,000</td><td>Quoted</td><td>2026-03-15</td><td>Senthil</td><td>Fuel efficiency is key concern</td></tr>
+        <tr><td>9</td><td>Suresh K</td><td>Pioneer Builders</td><td>Ajax Argo 4000</td><td>Erode</td><td>42,00,000</td><td>Closed Won</td><td>2026-03-20</td><td>Deepa</td><td>Delivered. Awaiting commissioning</td></tr>
+        <tr><td>10</td><td>Revathi M</td><td>Metro Infra Projects</td><td>Ajax IBP-120</td><td>Trichy</td><td>95,00,000</td><td>New Lead</td><td>2026-03-29</td><td>Rajan</td><td>Large batching plant for highway project</td></tr>
+        <tr><td>11</td><td>Ganesh S</td><td>Vel Engineering</td><td>EarthMaster VX</td><td>Tirupur</td><td>26,00,000</td><td>Closed Lost</td><td>2026-03-12</td><td>Karthik</td><td>Went with JCB — price was lower</td></tr>
+        <tr><td>12</td><td>Saranya T</td><td>Lotus Constructions</td><td>Spare Parts</td><td>Coimbatore</td><td>3,50,000</td><td>Quoted</td><td>2026-03-22</td><td>Priya</td><td>Filters and hydraulic hoses for existing fleet</td></tr>
+        <tr><td>13</td><td>Vijay R</td><td>RK Contractors</td><td>EarthMaster SXL</td><td>Madurai</td><td>31,50,000</td><td>Follow-up</td><td>2026-03-08</td><td>Senthil</td><td>Wanted demo but couldn't schedule</td></tr>
+        <tr><td>14</td><td>Kumar A</td><td>Delta Foundations</td><td>Ajax Argo 2000</td><td>Salem</td><td>28,00,000</td><td>Demo Scheduled</td><td>2026-03-31</td><td>Deepa</td><td>Demo at their Namakkal site</td></tr>
+        <tr><td>15</td><td>Meena V</td><td>Sri Constructions</td><td>EarthMaster SX</td><td>Erode</td><td>23,50,000</td><td>Negotiation</td><td>2026-03-26</td><td>Rajan</td><td>Asking for extended warranty</td></tr>
+        <tr><td>16</td><td>Ravi P</td><td>National Builders</td><td>Ajax CRB-30</td><td>Coimbatore</td><td>85,00,000</td><td>Quoted</td><td>2026-03-14</td><td>Karthik</td><td>Sent revised quote, no response</td></tr>
+        <tr><td>17</td><td>Shanti G</td><td>Gem Infra</td><td>EarthMaster SXE</td><td>Trichy</td><td>28,50,000</td><td>New Lead</td><td>2026-03-30</td><td>Priya</td><td>Inquiry from website</td></tr>
+        <tr><td>18</td><td>Arun M</td><td>Thiruvalluvar Constructions</td><td>EarthMaster VX</td><td>Madurai</td><td>26,00,000</td><td>Closed Won</td><td>2026-03-19</td><td>Senthil</td><td>Repeat customer, 3rd machine</td></tr>
+        <tr><td>19</td><td>Devi K</td><td>Amman Earth Works</td><td>Ajax Argo 4000</td><td>Tirupur</td><td>42,00,000</td><td>Follow-up</td><td>2026-03-11</td><td>Deepa</td><td>Partner needs to approve</td></tr>
+        <tr><td>20</td><td>Bala S</td><td>Supreme Contractors</td><td>EarthMaster SXL</td><td>Salem</td><td>33,00,000</td><td>Quoted</td><td>2026-03-23</td><td>Rajan</td><td>Interested in Mahindra Finance EMI</td></tr>
+        <tr><td>21</td><td>Nithya R</td><td>Sakthi Infrastructure</td><td>Spare Parts</td><td>Erode</td><td>8,50,000</td><td>Closed Won</td><td>2026-03-24</td><td>Karthik</td><td>Annual maintenance parts order</td></tr>
+        <tr><td>22</td><td>Prakash T</td><td>KPR Projects</td><td>Ajax IBP-120</td><td>Coimbatore</td><td>95,00,000</td><td>Negotiation</td><td>2026-03-28</td><td>Priya</td><td>Price negotiation ongoing, wants 5% discount</td></tr>
+        <tr><td>23</td><td>Uma S</td><td>Cauvery Earth Movers</td><td>EarthMaster SX</td><td>Trichy</td><td>23,50,000</td><td>Closed Lost</td><td>2026-03-16</td><td>Senthil</td><td>Chose used JCB instead</td></tr>
+        <tr><td>24</td><td>Kannan M</td><td>VGN Developers</td><td>Ajax Argo 2000</td><td>Madurai</td><td>28,00,000</td><td>Quoted</td><td>2026-03-21</td><td>Deepa</td><td>Large housing developer, multi-unit potential</td></tr>
+        <tr><td>25</td><td>Selvi P</td><td>Ponni Constructions</td><td>EarthMaster SXE</td><td>Tirupur</td><td>28,50,000</td><td>New Lead</td><td>2026-03-29</td><td>Rajan</td><td>Referred by existing customer</td></tr>
+        <tr><td>26</td><td>Ramu G</td><td>Vinayagar Infra</td><td>Ajax Argo 4000</td><td>Salem</td><td>42,00,000</td><td>Demo Scheduled</td><td>2026-03-31</td><td>Karthik</td><td>Demo next week at their site</td></tr>
+        <tr><td>27</td><td>Thangam N</td><td>Jai Constructions</td><td>EarthMaster VX</td><td>Coimbatore</td><td>26,00,000</td><td>Follow-up</td><td>2026-03-07</td><td>Priya</td><td>Gone silent after initial meeting</td></tr>
+        <tr><td>28</td><td>Mani K</td><td>Sree Builders</td><td>Spare Parts</td><td>Erode</td><td>5,20,000</td><td>Quoted</td><td>2026-03-20</td><td>Senthil</td><td>Bucket teeth + hydraulic seals</td></tr>
+        <tr><td>29</td><td>Jayanthi V</td><td>AKR Foundations</td><td>EarthMaster SXL</td><td>Madurai</td><td>31,50,000</td><td>Negotiation</td><td>2026-03-27</td><td>Deepa</td><td>Wants free attachment + extended warranty</td></tr>
+        <tr><td>30</td><td>Siva R</td><td>Royal Infrastructure</td><td>Ajax CRB-30</td><td>Trichy</td><td>85,00,000</td><td>Quoted</td><td>2026-03-13</td><td>Rajan</td><td>Government tender, decision expected April</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>All Workshop Prompts — Copy-Paste Ready</h3>
+  <p>Every prompt from this workshop is formatted in the dark boxes throughout this document. Scroll to any section and copy the prompt directly. The prompts are designed to work as-is — just replace the bracketed [placeholders] with your actual data.</p>
+
+  <h3>Troubleshooting</h3>
+  <table>
+    <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT says "I can't help with that"</td><td>Rephrase. Add context about your professional role. Avoid language that triggers safety filters.</td></tr>
+      <tr><td>AI output is too generic</td><td>Add more context and constraints. Use the CORE-CONTEXT-CONSTRAINT framework. Give an example of what good looks like.</td></tr>
+      <tr><td>Excel formula from AI doesn't work</td><td>Paste the error message back to AI: "This formula gives #VALUE! error. Here's my data: [describe]. Fix it."</td></tr>
+      <tr><td>Response is too long</td><td>Add constraint: "Keep under 200 words" or "Bullet points only, max 10 bullets"</td></tr>
+      <tr><td>Hit message limit (free tier)</td><td>Switch tools: ChatGPT → Claude or vice versa. Or wait for the limit to reset (usually 3 hours for ChatGPT).</td></tr>
+      <tr><td>AI gave wrong facts/numbers</td><td>Never trust AI for specific pricing or specs. Always verify against official brochures and price lists.</td></tr>
+      <tr><td>Custom Instructions aren't working</td><td>Start a NEW conversation after saving instructions. They don't apply retroactively to existing chats.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- /main -->
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== NAV HIGHLIGHTING =====
+const allSections = document.querySelectorAll('.section, .hero');
+const navLinks = document.querySelectorAll('.sidebar nav a');
+
+function updateNav() {
+  let current = '';
+  allSections.forEach(function(section) {
+    var sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) { current = section.getAttribute('id') || ''; }
+  });
+  navLinks.forEach(function(link) {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+}
+window.addEventListener('scroll', updateNav);
+window.addEventListener('load', function() { updateNav(); pbiInit(); });
+navLinks.forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    var href = this.getAttribute('href');
+    if (href.charAt(0) !== '#') return; // Skip external links (arena.html)
+    e.preventDefault();
+    var t = document.getElementById(href.substring(1));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ===== TOOL TABS =====
+function switchToolTab(tabId) {
+  document.querySelectorAll('.tool-tab-content').forEach(function(c) { c.classList.remove('active'); });
+  document.querySelectorAll('.tool-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== POWER BI SIMULATOR =====
+var pbiData = [
+  {id:1,name:'Rajesh K',company:'Arun Constructions',equip:'EarthMaster SXL',region:'Coimbatore',value:3150000,stage:'Quoted',lastContact:'2026-03-18',rep:'Karthik'},
+  {id:2,name:'Priya M',company:'KVR Infra',equip:'Ajax Argo 4000',region:'Salem',value:4800000,stage:'Negotiation',lastContact:'2026-03-25',rep:'Priya'},
+  {id:3,name:'Senthil R',company:'Murugan Builders',equip:'EarthMaster VX',region:'Erode',value:2600000,stage:'Quoted',lastContact:'2026-03-10',rep:'Senthil'},
+  {id:4,name:'Deepa S',company:'Tamil Roads Corp',equip:'Ajax CRB-30',region:'Trichy',value:8500000,stage:'New Lead',lastContact:'2026-03-28',rep:'Deepa'},
+  {id:5,name:'Karthik V',company:'GreenField Housing',equip:'EarthMaster SX',region:'Tirupur',value:2350000,stage:'Follow-up',lastContact:'2026-03-05',rep:'Rajan'},
+  {id:6,name:'Anand P',company:'Kaveri Constructions',equip:'Ajax Argo 2000',region:'Madurai',value:2800000,stage:'Demo Scheduled',lastContact:'2026-03-30',rep:'Karthik'},
+  {id:7,name:'Lakshmi N',company:'SRS Infrastructure',equip:'EarthMaster SXL',region:'Coimbatore',value:3300000,stage:'Negotiation',lastContact:'2026-03-27',rep:'Priya'},
+  {id:8,name:'Mohan R',company:'Balaji Earth Movers',equip:'EarthMaster SXE',region:'Salem',value:2850000,stage:'Quoted',lastContact:'2026-03-15',rep:'Senthil'},
+  {id:9,name:'Suresh K',company:'Pioneer Builders',equip:'Ajax Argo 4000',region:'Erode',value:4200000,stage:'Closed Won',lastContact:'2026-03-20',rep:'Deepa'},
+  {id:10,name:'Revathi M',company:'Metro Infra Projects',equip:'Ajax IBP-120',region:'Trichy',value:9500000,stage:'New Lead',lastContact:'2026-03-29',rep:'Rajan'},
+  {id:11,name:'Ganesh S',company:'Vel Engineering',equip:'EarthMaster VX',region:'Tirupur',value:2600000,stage:'Closed Lost',lastContact:'2026-03-12',rep:'Karthik'},
+  {id:12,name:'Saranya T',company:'Lotus Constructions',equip:'Spare Parts',region:'Coimbatore',value:350000,stage:'Quoted',lastContact:'2026-03-22',rep:'Priya'},
+  {id:13,name:'Vijay R',company:'RK Contractors',equip:'EarthMaster SXL',region:'Madurai',value:3150000,stage:'Follow-up',lastContact:'2026-03-08',rep:'Senthil'},
+  {id:14,name:'Kumar A',company:'Delta Foundations',equip:'Ajax Argo 2000',region:'Salem',value:2800000,stage:'Demo Scheduled',lastContact:'2026-03-31',rep:'Deepa'},
+  {id:15,name:'Meena V',company:'Sri Constructions',equip:'EarthMaster SX',region:'Erode',value:2350000,stage:'Negotiation',lastContact:'2026-03-26',rep:'Rajan'},
+  {id:16,name:'Ravi P',company:'National Builders',equip:'Ajax CRB-30',region:'Coimbatore',value:8500000,stage:'Quoted',lastContact:'2026-03-14',rep:'Karthik'},
+  {id:17,name:'Shanti G',company:'Gem Infra',equip:'EarthMaster SXE',region:'Trichy',value:2850000,stage:'New Lead',lastContact:'2026-03-30',rep:'Priya'},
+  {id:18,name:'Arun M',company:'Thiruvalluvar Con.',equip:'EarthMaster VX',region:'Madurai',value:2600000,stage:'Closed Won',lastContact:'2026-03-19',rep:'Senthil'},
+  {id:19,name:'Devi K',company:'Amman Earth Works',equip:'Ajax Argo 4000',region:'Tirupur',value:4200000,stage:'Follow-up',lastContact:'2026-03-11',rep:'Deepa'},
+  {id:20,name:'Bala S',company:'Supreme Contractors',equip:'EarthMaster SXL',region:'Salem',value:3300000,stage:'Quoted',lastContact:'2026-03-23',rep:'Rajan'},
+  {id:22,name:'Prakash T',company:'KPR Projects',equip:'Ajax IBP-120',region:'Coimbatore',value:9500000,stage:'Negotiation',lastContact:'2026-03-28',rep:'Priya'},
+  {id:24,name:'Kannan M',company:'VGN Developers',equip:'Ajax Argo 2000',region:'Madurai',value:2800000,stage:'Quoted',lastContact:'2026-03-21',rep:'Deepa'},
+  {id:29,name:'Jayanthi V',company:'AKR Foundations',equip:'EarthMaster SXL',region:'Madurai',value:3150000,stage:'Negotiation',lastContact:'2026-03-27',rep:'Deepa'},
+  {id:30,name:'Siva R',company:'Royal Infrastructure',equip:'Ajax CRB-30',region:'Trichy',value:8500000,stage:'Quoted',lastContact:'2026-03-13',rep:'Rajan'}
+];
+var stageProb = {'New Lead':0.1,'Demo Scheduled':0.25,'Quoted':0.4,'Negotiation':0.6,'Follow-up':0.3,'Closed Won':1,'Closed Lost':0};
+var activeStages = ['New Lead','Demo Scheduled','Quoted','Negotiation','Follow-up'];
+var regions = ['Coimbatore','Salem','Erode','Tirupur','Madurai','Trichy'];
+var pbiCurrentFilter = 'all';
+
+function pbiFilter(region) {
+  pbiCurrentFilter = region;
+  document.querySelectorAll('.pbi-slicer-btn').forEach(function(b) {
+    b.classList.toggle('active', b.textContent === (region === 'all' ? 'All' : region));
+  });
+  pbiRender();
+}
+function pbiFilteredData() {
+  var d = pbiData.filter(function(r) { return activeStages.indexOf(r.stage) !== -1; });
+  if (pbiCurrentFilter !== 'all') d = d.filter(function(r) { return r.region === pbiCurrentFilter; });
+  return d;
+}
+function formatLakhs(v) { return (v / 100000).toFixed(1) + 'L'; }
+function formatCr(v) { return v >= 10000000 ? (v / 10000000).toFixed(2) + ' Cr' : (v / 100000).toFixed(1) + ' L'; }
+function daysSince(dateStr) {
+  var d = new Date(dateStr); var now = new Date('2026-04-01');
+  return Math.floor((now - d) / 86400000);
+}
+function pbiRender() {
+  var data = pbiFilteredData();
+  var allData = pbiData.filter(function(r) { return activeStages.indexOf(r.stage) !== -1; });
+  var total = data.reduce(function(s, r) { return s + r.value; }, 0);
+  var allTotal = allData.reduce(function(s, r) { return s + r.value; }, 0);
+  var weighted = data.reduce(function(s, r) { return s + r.value * (stageProb[r.stage] || 0); }, 0);
+  var atRisk = data.filter(function(r) { return daysSince(r.lastContact) > 14; }).length;
+
+  document.getElementById('pbi-total').textContent = formatCr(total);
+  document.getElementById('pbi-weighted').textContent = formatCr(weighted);
+  document.getElementById('pbi-deals').textContent = data.length;
+  document.getElementById('pbi-risk').textContent = atRisk;
+
+  // KPI deltas
+  var pctOfTotal = allTotal > 0 ? Math.round((total / allTotal) * 100) : 0;
+  var totalDelta = document.getElementById('pbi-total-delta');
+  var weightDelta = document.getElementById('pbi-weighted-delta');
+  var dealsDelta = document.getElementById('pbi-deals-delta');
+  var riskDelta = document.getElementById('pbi-risk-delta');
+  if (pbiCurrentFilter === 'all') {
+    totalDelta.textContent = '';
+    weightDelta.textContent = '';
+    dealsDelta.textContent = data.length + ' active deals';
+    dealsDelta.className = 'kpi-delta';
+    riskDelta.textContent = atRisk > 0 ? 'Needs attention' : 'All healthy';
+    riskDelta.className = 'kpi-delta ' + (atRisk > 0 ? 'down' : 'up');
+  } else {
+    totalDelta.textContent = pctOfTotal + '% of total pipeline';
+    totalDelta.className = 'kpi-delta';
+    weightDelta.textContent = 'Filtered: ' + pbiCurrentFilter;
+    weightDelta.className = 'kpi-delta';
+    dealsDelta.textContent = data.length + ' of ' + allData.length + ' deals';
+    dealsDelta.className = 'kpi-delta';
+    riskDelta.textContent = atRisk > 0 ? atRisk + ' need follow-up' : 'None at risk';
+    riskDelta.className = 'kpi-delta ' + (atRisk > 0 ? 'down' : 'up');
+  }
+
+  // Bar chart — pipeline by region
+  var regionTotals = {};
+  regions.forEach(function(reg) { regionTotals[reg] = 0; });
+  data.forEach(function(r) { regionTotals[r.region] = (regionTotals[r.region] || 0) + r.value; });
+  var maxVal = Math.max.apply(null, regions.map(function(r) { return regionTotals[r]; }));
+  if (maxVal === 0) maxVal = 1;
+  var barsHtml = '';
+  regions.forEach(function(reg) {
+    var h = Math.max(4, (regionTotals[reg] / maxVal) * 130);
+    var opacity = (pbiCurrentFilter !== 'all' && reg !== pbiCurrentFilter) ? '0.2' : '1';
+    var dealCount = data.filter(function(r) { return r.region === reg; }).length;
+    barsHtml += '<div class="pbi-bar" style="height:' + h + 'px;opacity:' + opacity + '">';
+    barsHtml += '<span class="bar-tooltip">' + reg + ': ' + formatCr(regionTotals[reg]) + ' (' + dealCount + ' deals)</span>';
+    barsHtml += '<span class="bar-value">' + formatLakhs(regionTotals[reg]) + '</span>';
+    barsHtml += '<span class="bar-label">' + reg.substring(0, 4) + '</span></div>';
+  });
+  document.getElementById('pbi-bars').innerHTML = barsHtml;
+
+  // Funnel
+  var stageCounts = {};
+  activeStages.forEach(function(s) { stageCounts[s] = 0; });
+  data.forEach(function(r) { stageCounts[r.stage] = (stageCounts[r.stage] || 0) + 1; });
+  var maxStage = Math.max.apply(null, activeStages.map(function(s) { return stageCounts[s]; }));
+  if (maxStage === 0) maxStage = 1;
+  var funnelColors = ['#3b82f6','#6366f1','#8b5cf6','#a78bfa','#c4b5fd'];
+  var funnelHtml = '';
+  activeStages.forEach(function(s, i) {
+    var w = Math.max(30, (stageCounts[s] / maxStage) * 100);
+    funnelHtml += '<div class="pbi-funnel-step" style="width:' + w + '%;background:' + funnelColors[i] + '">' + stageCounts[s] + ' ' + s + '</div>';
+  });
+  document.getElementById('pbi-funnel').innerHTML = funnelHtml;
+
+  // Donut chart — equipment split
+  var equipCategories = { 'Mahindra': 0, 'Ajax': 0, 'Spare Parts': 0 };
+  data.forEach(function(r) {
+    if (r.equip.indexOf('EarthMaster') !== -1) equipCategories['Mahindra'] += r.value;
+    else if (r.equip.indexOf('Ajax') !== -1) equipCategories['Ajax'] += r.value;
+    else equipCategories['Spare Parts'] += r.value;
+  });
+  var equipTotal = equipCategories['Mahindra'] + equipCategories['Ajax'] + equipCategories['Spare Parts'];
+  var mahPct = equipTotal > 0 ? (equipCategories['Mahindra'] / equipTotal * 100) : 0;
+  var ajaxPct = equipTotal > 0 ? (equipCategories['Ajax'] / equipTotal * 100) : 0;
+  var donutEl = document.getElementById('pbi-donut');
+  donutEl.style.setProperty('--donut-mahindra-pct', mahPct.toFixed(1) + '%');
+  donutEl.style.setProperty('--donut-ajax-pct', (mahPct + ajaxPct).toFixed(1) + '%');
+  var uniqueEquip = {};
+  data.forEach(function(r) { uniqueEquip[r.equip] = true; });
+  document.getElementById('pbi-donut-value').textContent = Object.keys(uniqueEquip).length;
+
+  var legendHtml = '';
+  var legendColors = { 'Mahindra': '#3b82f6', 'Ajax': '#f97316', 'Spare Parts': '#8b5cf6' };
+  ['Mahindra', 'Ajax', 'Spare Parts'].forEach(function(cat) {
+    var pct = equipTotal > 0 ? Math.round(equipCategories[cat] / equipTotal * 100) : 0;
+    legendHtml += '<span class="pbi-legend-item"><span class="pbi-legend-dot" style="background:' + legendColors[cat] + '"></span>' + cat + ' ' + pct + '%</span>';
+  });
+  document.getElementById('pbi-legend').innerHTML = legendHtml;
+
+  // Avg deal size by region
+  var regionCounts = {};
+  regions.forEach(function(reg) { regionCounts[reg] = 0; });
+  data.forEach(function(r) { regionCounts[r.region] = (regionCounts[r.region] || 0) + 1; });
+  var avgByRegion = {};
+  regions.forEach(function(reg) {
+    avgByRegion[reg] = regionCounts[reg] > 0 ? regionTotals[reg] / regionCounts[reg] : 0;
+  });
+  var maxAvg = Math.max.apply(null, regions.map(function(r) { return avgByRegion[r]; }));
+  if (maxAvg === 0) maxAvg = 1;
+  var avgHtml = '';
+  regions.forEach(function(reg) {
+    var h = Math.max(4, (avgByRegion[reg] / maxAvg) * 130);
+    var opacity = (pbiCurrentFilter !== 'all' && reg !== pbiCurrentFilter) ? '0.2' : '1';
+    avgHtml += '<div class="pbi-bar" style="height:' + h + 'px;opacity:' + opacity + ';background:linear-gradient(to top,#f97316,#fb923c)">';
+    avgHtml += '<span class="bar-tooltip">' + reg + ': Avg ' + formatLakhs(avgByRegion[reg]) + ' (' + regionCounts[reg] + ' deals)</span>';
+    avgHtml += '<span class="bar-value">' + formatLakhs(avgByRegion[reg]) + '</span>';
+    avgHtml += '<span class="bar-label">' + reg.substring(0, 4) + '</span></div>';
+  });
+  document.getElementById('pbi-avg-bars').innerHTML = avgHtml;
+}
+function pbiInit() { pbiRender(); }
+
+// ===== AI ARENA (moved to arena.html) =====
+// Arena game engine has been moved to a separate file: arena.html
+
+</script>
+
+</body>
+</html>
